@@ -1,0 +1,249 @@
+[project]
+site_url = "https://thiagola92.github.io/"
+site_name = "thiagola92"
+site_description = "Página pessoal de thiagola92"
+site_author = "thiagola92"
+
+copyright = "Copyright &copy; 2026 thiagola92"
+
+nav = [
+	{ "Sobre mim" = "index.md" },
+	{ "Blog" = [
+		"blog/index.md",
+		{ "2026" = [
+			"blog/index.md", # Avoid first post of year become year page.
+			# "blog/2026-12-10-corrupt-generation/index.md",
+			"blog/2026-02-24-go-error-handling/index.md",
+		]},
+		{ "2025" = [
+			"blog/index.md", # Avoid first post of year become year page.
+			"blog/2025-12-10-html-import-html/index.md",
+			"blog/2025-10-04-write-safely-files/index.md",
+			"blog/2025-06-03-discord-social-sdk/index.md",
+			"blog/2025-03-14-IPC/index.md",
+			"blog/2025-03-13-memory-allocation/index.md",
+		]},
+		{ "2024" = [
+			"blog/index.md", # Avoid first post of year become year page.
+			"blog/2024-11-05-bubbles-and-bubbletea/index.md",
+			"blog/2024-10-26-godot-gui-tips/index.md",
+			"blog/2024-10-10-web-crawler/index.md",
+			"blog/2024-10-01-godot-drama/index.md",
+			"blog/2024-09-03-terminal-tools/index.md",
+			"blog/2024-07-29-lock-file-process/index.md",
+			"blog/2024-06-22-game-stream-industry/index.md",
+			"blog/2024-05-31-auth-email-password/index.md",
+			"blog/2024-05-25-auth-username-password/index.md",
+			"blog/2024-04-20-tty-terminal-shell-cli-tui-gui/index.md",
+			"blog/2024-04-01-c-cpp-lib-win/index.md",
+			"blog/2024-03-29-ik-fabr/index.md",
+			"blog/2024-03-26-ik-ccd/index.md",
+			"blog/2024-03-25-ik-two-bone/index.md",
+			"blog/2024-02-28-c-lib-package/index.md",
+			"blog/2024-02-12-c-cpp-lib/index.md",
+			"blog/2024-02-04-ik-look-at/index.md",
+		]},
+		{ "2023" = [
+			"blog/index.md", # Avoid first post of year become year page.
+			"blog/2023-12-31-union-enum/index.md",
+			"blog/2023-12-18-fk/index.md",
+			"blog/2023-11-27-most-and-least-significant-bit/index.md",
+			"blog/2023-11-27-little-and-big-endians/index.md",
+			"blog/2023-11-09-load-image-simple/index.md",
+			"blog/2023-10-09-mondot/index.md",
+			"blog/2023-09-22-mongodb-gui/index.md",
+			"blog/2023-09-21-wang-tiles-2/index.md",
+			"blog/2023-09-19-wang-tiles/index.md",
+			"blog/2023-09-16-tumblr/index.md",
+			"blog/2023-05-12-sieve/index.md",
+			"blog/2023-04-18-svg/index.md",
+			"blog/2023-02-18-gdscript-refcounted/index.md",
+			"blog/2023-02-16-gdscript-array/index.md",
+			"blog/2023-02-08-git-book/index.md",
+		]},
+	]},
+	{ "Projetos" = [
+		"projects/index.md",
+		{"2026" = [
+			{"00" = "projects/2026/00.md"},
+		]},
+		{"2025" = [
+			{"00" = "projects/2025/00.md"},
+			{"01" = "projects/2025/01.md"},
+			{"02" = "projects/2025/02.md"},
+			{"03" = "projects/2025/03.md"},
+		]},
+		{"2024" = [
+			{"00" = "projects/2024/00.md"},
+			{"01" = "projects/2024/01.md"},
+			{"02" = "projects/2024/02.md"},
+		]},
+		{"2023" = [
+			{"00" = "projects/2023/00.md"},
+			{"01" = "projects/2023/01.md"},
+			{"02" = "projects/2023/02.md"},
+		]},
+		{"2022" = [
+			{"00" = "projects/2022/00.md"},
+			{"01" = "projects/2022/01.md"},
+			{"02" = "projects/2022/02.md"},
+			{"03" = "projects/2022/03.md"},
+			{"04" = "projects/2022/04.md"},
+		]},
+		{"2021" = [
+			{"00" = "projects/2021/00.md"},
+			{"01" = "projects/2021/01.md"},
+		]},
+		{"2020" = [
+			{"00" = "projects/2020/00.md"},
+		]},
+		{"2019" = [
+			{"00" = "projects/2019/00.md"},
+			{"01" = "projects/2019/01.md"},
+			{"02" = "projects/2019/02.md"},
+			{"03" = "projects/2019/03.md"},
+			{"04" = "projects/2019/04.md"},
+			{"05" = "projects/2019/05.md"},
+		]},
+		{"2018" = [
+			{"00" = "projects/2018/00.md"},
+		]},
+		{"2017" = [
+			{"00" = "projects/2017/00.md"},
+			{"01" = "projects/2017/01.md"},
+		]},
+		{"2016" = [
+			{"00" = "projects/2016/00.md"},
+		]},
+		{"2015" = [
+			{"00" = "projects/2015/00.md"},
+		]},
+		{"2014" = [
+			{"00" = "projects/2014/00.md"},
+		]},
+	] },
+]
+
+# extra_css = ["stylesheets/extra.css"]
+# extra_javascript = ["javascripts/extra.js"]
+
+[project.theme]
+# variant = "classic"
+# custom_dir = "overrides"
+# favicon = "images/favicon.png"
+language = "pt-BR"
+features = [
+	"announce.dismiss",
+	# "content.action.edit",
+	# "content.action.view",
+	"content.code.annotate",
+	"content.code.copy",
+	"content.code.select",
+	"content.footnote.tooltips",
+	"content.tabs.link",
+	"content.tooltips",
+	# "header.autohide",
+	# "navigation.expand",
+	"navigation.footer",
+	"navigation.indexes",
+	"navigation.instant",
+	"navigation.instant.prefetch",
+	# "navigation.instant.progress",
+	"navigation.path",
+	# "navigation.prune",
+	# "navigation.sections",
+	"navigation.tabs",
+	"navigation.tabs.sticky",
+	"navigation.top",
+	"navigation.tracking",
+	"search.highlight",
+	# "toc.follow",
+	# "toc.integrate",
+]
+
+logo = "assets/logo.svg"
+
+# [project.theme.icon]
+# logo = "lucide/smile"
+
+# [project.theme.font]
+# text = "Inter"
+# code = "Jetbrains Mono"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Automático"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Tema claro"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Tema escuro"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/bluesky"
+link = "https://bsky.app/profile/thiagola92.bsky.social"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/thiagola92"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/instagram"
+link = "https://www.instagram.com/thiagola92/"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/itch-io"
+link = "https://thiagola92.itch.io/"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/linkedin"
+link = "https://www.linkedin.com/in/thiagola92/"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/youtube"
+link = "https://www.youtube.com/@Thiagola92"
+
+[[project.extra.social]]
+icon = "fontawesome/solid/envelope"
+link = "mailto:thiagola92@gmail.com"
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+toc.permalink = true
+pymdownx.arithmatex.generic = true
+pymdownx.betterem = {}
+pymdownx.caret = {}
+pymdownx.details = {}
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.magiclink = {}
+pymdownx.mark = {}
+pymdownx.smartsymbols = {}
+# pymdownx.snippets.base_path = "includes"
+pymdownx.superfences.custom_fences = [
+	{ name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.tabbed.alternate_style = true
+pymdownx.tabbed.combine_header_slug = true
+pymdownx.tasklist.custom_checkbox = true
+pymdownx.tilde = {}
+
+[project.plugins.tags]

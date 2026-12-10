@@ -1,0 +1,24 @@
+[project]
+name = "thiagola92-github-io"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "thiagola92", email = "thiagola92@gmail.com" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "zensical==0.1.5",
+]
+
+[project.scripts]
+thiagola92-github-io = "thiagola92_github_io:main"
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "zensical==0.1.5",
+]
