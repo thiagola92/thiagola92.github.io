@@ -1,0 +1,113 @@
+# This is Fine
+!["this is fine" face when everything is on fire](this_is_fine.png)  
+[_"This is fine"_](https://www.youtube.com/watch?v=0oBx7Jg4m-o) é minha reação ao ver diversos problemas aparecendo.  
+
+O estilo deste post vai ser um pouco diferente, eu vou jogar diversos problemas da sociedade atual e eu gostaria que você refletisse como você solucionaria.  
+
+!!!tip
+	Não existe resposta certa... A brincadeira é cada um tentar imaginar como solucionaria o problema.  
+	É um exercício mental.  
+	
+	Eu vou esconder minha resposta para não influenciar sua resposta (clique na pergunta para ver ela).  
+
+## Privacidade
+Hoje em dia todo mundo tem uma câmera e a qualquer momento podem sacar o celular e começar a gravar.  
+
+???question "Onde você limitaria pessoas de gravarem os outros?"  
+	A princípio em público é válido para mim.  
+	Mas eu teria que refletir sobre o caso de paparazzi e stalker...  
+
+Hoje em dia muitos lugares tem adotado câmeras inteligentes gravando a rua ([Flock](https://en.wikipedia.org/wiki/Flock_Safety), [Gabriel](https://pt.wikipedia.org/wiki/Gabriel_(empresa))).  
+
+???question "Tudo bem uma empresa privada gravar onde você esteve na rua?"  
+	Eu acho muito bom ter câmeras na rua para gravarem crimes.  
+	
+	Mas eu sou pessimista então se você me falar que isto está sendo armazenado na núvem... Eu vou assumir que cedo ou tarde vai ser hackeado ou alguém corrupto vai olhar 🫤.  
+
+	Armazenar nas próprias câmeras seria aceitável para mim, pois agora hackers/corruptos teriam que manualmente ir nas câmeras para conseguir as gravações (o que levanta o nível de segurança para mim).  
+
+???question "Tudo bem se for o governo gravando?"  
+	Para mim é [trocar seis por meia dúzia](https://pt.wiktionary.org/wiki/trocar_seis_por_meia_d%C3%BAzia)... Repito a resposta acima 😂.  
+
+???question "Por quanto tempo se pode armazenar este tipo de informação?"  
+	Não tenho resposta para isto.  
+
+Hoje em dia tem ficado mais fácil esconder quando se está gravando, por causa de acessórios que se usa naturalmente no corpo ([smartwatch](https://en.wikipedia.org/wiki/Smartwatch) e [smartglasses](https://en.wikipedia.org/wiki/Smartglasses)).  
+
+???question "Como previnir que pervertidos abusem dessa tecnologia?"
+	Obviamente punir quem utilizar de forma indecente. O difícil é previnir danos...  
+	
+	A pessoa tira foto por baixo de alguém que está de saia e públicou na internet. Mesmo que a gente puna o pervertido, o dano já foi causado.  
+
+	Ouvi dizer que é obrigado a ter luz nos smartglasses mas parece algo fácil de burlar.  
+
+Mais e mais objetos incluem interação por voz (Alexa da amazon, smart TVs, ...).  
+
+???question "Tudo bem usarem essas gravações para melhorarem os serviços deles?"
+	Minha opnião é que não.  
+
+	Você já pagou pelo produto e qualquer melhoria não deveria vir a custo de suas informações.  
+	Sem contar que quanto mais empresas pedirem isso, mais pontos para essa informação ser roubada.  
+
+???question "Entrar na casa de alguém que concordou com os termos de uso deles, automaticamente aplica pra você?"
+	Acho meio absurdo que você pode estar visitando um amigo, ser gravado e seus dados serem passados para a empresa do aparelho sem você nem saber.  
+
+## Open Source Fall
+- hotlinks, scrapers, IA, etc
+- auditoria nos dados de aprendizagem
+
+## Workers Right
+- uber & ifood problem em contratação
+
+## Blind Trust
+- If your million idea can be made using other person AI, they will do theirselfs
+- remember blockchain + criptomoeda + nft, metaverse, self-driving cars, quantum computing, low-code, no-code, vibe coding, bet (apostas)
+
+## Let Others Clean the Mess
+- advantages of being first to do... destroy your trees and tell others not to (push environment care to others)
+- create a lot of polution and push others to solve the problem
+
+## Capitalism Bug
+- copyright precisa ser atualizado para não desmotivar as pessoas a inovarem (se é legal copiar por que fazer software local?)
+- reverse engineer and competitive games (valorant anticheat)
+- Existe uma industria de bloquear propaganda, isso parece apenas mostrar o quão propagandas estão saindo do controle
+
+## Responsability
+- Service vs Tool (big techs don't take responsibility for generating wrong content because call it a tool and make user responsible)
+- deepfake probably is a crime and shouldn't take long to know
+
+## Owning Nothing
+- sharing data with third party instead of creating or buying to integrate the technology (people stop selling tools and now selling services)
+- IA causou a compra de muito hardwares mas antes disso bitcoin também tinha causado a compra de muito hardware
+- Se grande parte do que você "compra" é alugar, então você não possui aquilo. Em que tipo de mercado podemos ver isto sendo um problema?
+	- Steam: dificilmente pessoas vão querer sair da steam dado q sua coleção de jogos estão lá
+	- Amazon books: // // // livros estão lá
+	- Se esses mercados focarem em crianças, desde criança pessoas se sentiram presas a essas plataformas
+- AI naturally causing vendor lock-in, because it generates documentation with a lot of text which causes to be dificult for humam to read... how reading looking for details is hard in a long text wall, people will use AI to look for the answer
+
+## Learning Problem
+- if AI can't automate 100% perfectly than a human needs to finish but if the human doesn't practice manual task, how it will be able to finish what the AI couldn't?
+- using AI to prepare a documentation is dangerous but okay i guess...
+- people using AI to summarize documentation is weird... using it feel like you are saying that the text was badly wroted For example:
+	- hey Bob, send to my email everything that you did today.
+	- okay boss (write the text and send)
+	- hey AI, summary what Bob did as bullet points
+- Couldn't the Boss just ask for bullet points?
+
+## Revolution
+- revolução industrial foi ótima por introduzir novas tecnologias, revolução industrial foi péssima por causar muito desemprego e diminuir qualidade de vida
+- nós estamos vivendo a automação de conhecimento, não estamos apenas fazendo máquinas fazerem X ou Y. agora nós coletamos conhecimentos gerais e estamos juntando com a habilidade de fazer X ou Y, o que causa muito desemprego
+
+## Dangerous
+- with the quantity of machines and power are being spend in data centers, would be enough to crack a password hash?
+
+## Abuse
+- Compare youtube still playing when locking desktop vs android
+
+## Power
+- irónico empresas de IA adicionarem maneiras de identificar os textos gerados pela IA deles mas nós n temos como conferir se o texto deles foi gerado por conteúdo nosso
+- only they can have access to "hack power"
+
+## References
+- https://www.youtube.com/watch?v=9iCtq4NJ7o8
+- https://coveryourtracks.eff.org/
