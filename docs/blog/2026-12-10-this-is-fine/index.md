@@ -52,6 +52,23 @@ Mais e mais objetos incluem interação por voz (Alexa da amazon, smart TVs, ...
 ???question "Entrar na casa de alguém que concordou com os termos de uso deles, automaticamente aplica pra você?"
 	Acho meio absurdo que você pode estar visitando um amigo, ser gravado e seus dados serem passados para a empresa do aparelho sem você nem saber.  
 
+É bem normal hoje em dia ver termos de uso atualizando e pedindo para você concordar com os novos termos. Esses termos costumão ser longos e chatos de ler.  
+
+???question "Tudo bem termos serem atualizados?"
+	Sim pois erros ocorrem... Porém a maneira como eles são atualizados não é nada transparente.  
+	Em programação nós temos ferramentas que nos dizem exatamente o que mudou no texto e é algo que poderia ser implementado nos termos de uso.  
+
+	![Example of using Git](./git_diff.png)  
+
+	Em vermelho é como estava a linha e em verde é como a linha ficou depois da mudança.   
+
+	Além disso acho que termos jamais deveriam ser apresentados de maneira que não de para copiar e colar o texto. Pois isso dificulta a leitura dos termos quando realmente necessário.  
+
+Empresas nascem e empresas morrem. Mas a novidade é empresas pegarem os dados das que morreram para utilizar dentro de si (por exemplo, para treinar IA).  
+
+???question "O que deve acontecer com os seus dados de uma empresa depois que ela morre?"
+	Na minha opnião, deveriam ser destruidos mas isso não impediria das empresas comprarem as que estão morrendo só pelos dados de qualquer maneira.  
+
 ## Open Source Fall
 - hotlinks, scrapers, IA, etc
 - auditoria nos dados de aprendizagem
@@ -111,3 +128,4 @@ Mais e mais objetos incluem interação por voz (Alexa da amazon, smart TVs, ...
 ## References
 - https://www.youtube.com/watch?v=9iCtq4NJ7o8
 - https://coveryourtracks.eff.org/
+- https://youtu.be/Lt0065jujLs?t=1244
