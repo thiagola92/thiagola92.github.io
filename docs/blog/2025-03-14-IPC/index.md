@@ -579,7 +579,8 @@ outro de saída, ou seja, funções de escrita/leitura do pipe irão ficar trava
 até que o outro lado do pipe exista.
 
 Enquanto não tiver ninguém lendo do pipe, o comando `write()` irá ficar em loop
-esperando alguém para ler.\
+esperando alguém para ler.  
+
 Enquanto não tiver ninguém escrevendo no pipe, o comando `read()` irá ficar em
 loop esperando alguém começar a escrever.
 
@@ -804,6 +805,7 @@ int main(void) {
   key_t key = ftok("./send_msg.c", 'A');
   int message_queue_id = msgget(key, 0666 | IPC_CREAT);
   msgsnd(message_queue_id, &message, data_size, 0);
+  printf("Message sent\n");
 
   return 0;
 }
@@ -847,6 +849,82 @@ int main(void) {
 destruida quando o seu processo encerra.
 
 ### Shared Memory
+
+_Ler e escrever em um espaço de memória compartilhado entre processos_  
+
+A ideia é pedir ao sistema operacional por um espaço de memória e outros processos também conseguirem pedir para participar deste mesmo espaço de memória.  
+
+Para isto ocorrer, ambos processos precisam de uma maneira de referênciar este espaço de memória. Para resolver isto, é utilizado a mesma maneira do message queue (`ftok()`).  
+
+O comando para pegar um espaço de memória compartilhado é `shmget()` e o início dele é basicamente igual ao message queue:  
+
+```C title="Message Queue"
+key_t key = ftok("./send_msg.c", 'A');
+int message_queue_id = msgget(key, 0666 | IPC_CREAT);
+```
+
+```C title="Shared Memory"
+key_t key = ftok("./send_msg.c", 'A');
+int shared_memory_id = shmget(key, BUFFER_SIZE, 0666 | IPC_CREAT);
+```
+
+Isso ocorre pois ambos foram criados para o [Unix System V](https://en.wikipedia.org/wiki/UNIX_System_V) então não é coincidência a lógica ser parecida.  
+
+```C
+#include <string.h>
+#include <sys/ipc.h>
+#include <sys/shm.h>
+
+int MEMORY_SIZE = 256;
+
+int main(void) {
+	key_t key = ftok("./send_msg.c", 'A');
+	int shared_memory_id = shmget(key, MEMORY_SIZE, 0666 | IPC_CREAT);
+	void* shared_memory_address = shmat(shared_memory_id, 0, SHM_W);
+	
+	strcpy(shared_memory_address, "hello");
+
+	// Inform Kernel that you are no longer using this shared memory.
+	shmdt(shared_memory_address);
+	
+	return 0;
+}
+```
+
+```C
+#include <stdio.h>
+#include <sys/ipc.h>
+#include <sys/shm.h>
+
+int MEMORY_SIZE = 256;
+
+int main(void) {
+	key_t key = ftok("./send_msg.c", 'A');
+	int shared_memory_id = shmget(key, MEMORY_SIZE, 0666 | IPC_CREAT);
+	void* shared_memory_address = shmat(shared_memory_id, 0, SHM_RDONLY);
+
+	printf("Shared memory text: %s\n", (char*)shared_memory_address);
+
+	// Inform Kernel that you are no longer using this shared memory.
+	shmdt(shared_memory_address);
+
+	// Destroy the shared memory.
+	shmctl(shared_memory_id, IPC_RMID, NULL);
+	
+	return 0;
+}
+```
+
+!!!note
+	O sistema operacional não liga para como você irá utilizar aquele espaço, por isto que ele te entrega um ponteiro para void (`void *`).	 
+
+	Não é algo anormal, pois `malloc()` faz o mesmo...  
+
+É importante notar que é igual ao message queue, o espaço de memória não é destruido assim que seu processo encerra.  
+
+> Por que informar que você não está mais utilizado aquele espaço de memória compartilhado?  
+
+Acontece que você não pode destruir enquanto alguém tiver usando... Dito isto, o sistema operacional irá chamar sozinho se seu processo encerrar. Então só é um problema se seu processo executar 24h sem parar e não estiver mais utilizando.  
 
 ### Socket
 
