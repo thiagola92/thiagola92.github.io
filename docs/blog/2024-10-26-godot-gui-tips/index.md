@@ -217,7 +217,8 @@ Já estamos dividindo em funções menores pois os passos seguintes irão adicio
 
 ### Drag Window (v1)
 A princípio, arrastar a janela pode ser resumido em saber duas coisas:  
-- Saber se o click do mouse está sendo pressionado
+
+-Saber se o click do mouse está sendo pressionado
 - Onde que o click estava quando começou
 
 ```gdscript
@@ -852,7 +853,8 @@ Quando alterei para 0.2 obtive uma icone mais liso
 	Não é todo sistema operacional que utiliza icones na title bar.
 
 ## 5 - Drag and Drop (DND)
-Podemos dividir em dois tipos:
+Podemos dividir em dois tipos:  
+
 - Drag from Godot
 - Drag from Operating System
 
@@ -989,7 +991,8 @@ Este código pode ser adicionado a qualquer Control para que ele trate drops nel
 ### DND: OS -> Godot Web
 
 Existem dois comportamentos dos navegadores que tornam esse processo um pouco diferente do acima:  
-- A posição global do mouse **não** é atualizada enquanto o usuário estiver arrastando arquivo(s)
+
+-A posição global do mouse **não** é atualizada enquanto o usuário estiver arrastando arquivo(s)
 - O navegador cria cópias temporárias dos arquivos arrastados e ele podem ser **deletados** na frame seguinte
 
 Uma maneira de resolver o primeiro problema é esperar atualização de movimento do mouse antes de tratar qualquer lógica do drop.  
@@ -1088,8 +1091,9 @@ Quando uma nova ação é adicionada, todas ações que estavam na frente são d
 
 Existem casos que a ação envolve liberar (`queue_free()`) um `Node`. Isto criaria um grande problema, pois desfazer está operação seria recriar um node idêntico ao deletado. Imagina o trabalho que daria "settar" todas as propriedades que aquele node tinha... Não quero nem começar a pensar.  
 
-Acontece que `UndoRedo` já providência uma solução simples para isto: 
-- [`add_do_reference()`](https://docs.godotengine.org/en/stable/classes/class_undoredo.html#class-undoredo-method-add-do-reference)
+Acontece que `UndoRedo` já providência uma solução simples para isto:  
+
+-[`add_do_reference()`](https://docs.godotengine.org/en/stable/classes/class_undoredo.html#class-undoredo-method-add-do-reference)
 - [`add_undo_reference()`](https://docs.godotengine.org/en/stable/classes/class_undoredo.html#class-undoredo-method-add-undo-reference)  
 
 Em vez de liberar o objeto, você entrega ele ao `UndoRedo` que ficará encarregado de libera-lo dependendo se ele ainda será necessário ou não para o `UndoRedo`.  

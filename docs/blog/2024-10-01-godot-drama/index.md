@@ -133,18 +133,18 @@ oct-11
 ## Youtube
 
 - Asmongold
-    - https://www.youtube.com/watch?v=ZXlWz09tqgs
-    - https://www.youtube.com/watch?v=k5oh_AZ64k4
+	- https://www.youtube.com/watch?v=ZXlWz09tqgs
+	- https://www.youtube.com/watch?v=k5oh_AZ64k4
 - Rev
-    - https://www.youtube.com/watch?v=3jv9HpmK2qo
-    - https://www.youtube.com/watch?v=nmp072PC6Tc
+	- https://www.youtube.com/watch?v=3jv9HpmK2qo
+	- https://www.youtube.com/watch?v=nmp072PC6Tc
 - Vara Dark
-    - https://www.youtube.com/watch?v=JxQDlcr1t-o
-    - https://www.youtube.com/watch?v=e4xP04i8Zk8
+	- https://www.youtube.com/watch?v=JxQDlcr1t-o
+	- https://www.youtube.com/watch?v=e4xP04i8Zk8
 - Gwizz
-    - https://www.youtube.com/watch?v=C9M-5O6p1PU
+	- https://www.youtube.com/watch?v=C9M-5O6p1PU
 - Minimal Effor Live
-    - https://www.youtube.com/watch?v=rlE-va3cHPA
+	- https://www.youtube.com/watch?v=rlE-va3cHPA
 - PirateSoftware
-    - https://www.twitch.tv/videos/2265615792
-        - 1:22:14
+	- https://www.twitch.tv/videos/2265615792
+		- 1:22:14

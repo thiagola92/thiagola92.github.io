@@ -13,7 +13,8 @@ Neste post vou falar do desenvolvimento do [Mondot](https://github.com/thiagola9
 
 ## Reason
 
-Em 2021, eu tinha duas coisas em mente:
+Em 2021, eu tinha duas coisas em mente:  
+
 - Nenhuma GUI de Mongo me agrada
 - Quero aprender [Godot](https://godotengine.org/)
 
@@ -46,11 +47,12 @@ Um projeto open-source que em 2017 foi adquirido pelos criadores do [Studio 3T](
 
 O que importa é que eu tenho um projeto para ~~copiar~~ estudar!  
 
-Robo 3T possui dois repositórios:
+Robo 3T possui dois repositórios:  
+
 - robomongo
-    - Responsável pela interface gráfica
+	- Responsável pela interface gráfica
 - robomongo-shell
-    - Responsável pela interação com o Mongo.
+	- Responsável pela interação com o Mongo.
 
 Importante notar que o segundo é um fork do Mongo oficial, justamente pois nele é incluido um shell interativo para se comunicar com o banco.  
 
@@ -105,12 +107,13 @@ Criar meu próprio shell.
 
 ![Shell](shell.svg)  
 
-Vantagens:
+Vantagens:  
+
 - Utilizar a linguagem que mais estou em dia Python
-    - Em outras palavras: Nenhum tempo perdido por errar algo de uma linguagem que não estou acostumado (JavaScript)
+	- Em outras palavras: Nenhum tempo perdido por errar algo de uma linguagem que não estou acostumado (JavaScript)
 - Utilizar a mesma linguagem com qual trabalho para fazer queryies
 - Utilizar o padrão de comunicação que eu quiser
-    - No próximo tópico você vai entender o que eu quero dizer com isto
+	- No próximo tópico você vai entender o que eu quero dizer com isto
 
 Se estivessemos falando de um produto para diversos usuários, definitivamente JavaScript seria a melhor escolha.  
 
@@ -138,8 +141,8 @@ Note que você deve repetir etapa 2 e 3 até acabar os documentos ou Godot manda
 ![Primeira parte da comunicação entre shell e Mondot](shell_mondot_communication_0.svg)  
 
 1. Godot escreve o código Python em um arquivo
-    - `xxxxx` representa o nome do arquivo
-    - O nome do arquivo é aleatório
+	- `xxxxx` representa o nome do arquivo
+	- O nome do arquivo é aleatório
 2. Godot executa o shell passando o caminho para o arquivo como parâmetro
 
 ### Output
@@ -147,14 +150,14 @@ Note que você deve repetir etapa 2 e 3 até acabar os documentos ou Godot manda
 ![Segunda parte da comunicação entre shell e Mondot](shell_mondot_communication_1.svg)  
 
 - Godot fica periodicamente conferindo se o arquivo de saída existe
-    - `xxxxx_out_0` representa o **primeiro** arquivo de saída
-        - `xxxxx_out_1` segundo arquivo de saída
-        - `xxxxx_out_2` terceiro arquivo de saída
-        - etc
+	- `xxxxx_out_0` representa o **primeiro** arquivo de saída
+		- `xxxxx_out_1` segundo arquivo de saída
+		- `xxxxx_out_2` terceiro arquivo de saída
+		- etc
 - Shell escreve no arquivo de saída um [JSON](https://en.wikipedia.org/wiki/JSON) com o resultado da query
-    - O resultado de uma query pode ser partido em diversos arquivos
-        - `xxxxx_out_0`, `xxxxx_out_1`, `xxxxx_out_2`, ...
-        - Esses arquivos são criados conforme o usuário solicita mais documentos do resultado
+	- O resultado de uma query pode ser partido em diversos arquivos
+		- `xxxxx_out_0`, `xxxxx_out_1`, `xxxxx_out_2`, ...
+		- Esses arquivos são criados conforme o usuário solicita mais documentos do resultado
 
 ### Input
 
@@ -162,9 +165,9 @@ Note que você deve repetir etapa 2 e 3 até acabar os documentos ou Godot manda
 
 - Godot escreve no arquivo de entrada solicitando mais documentos do resultado da query
 - Shell fica periodicamente conferindo se tem algo escrito no arquivo de entrada
-    - `xxxxx_in` representa o arquivo de entrada
-    - Ele lê o arquivo e remove o conteúdo do arquivo
-        - Justamente para receber futuras solicitações pelo mesmo arquivo
+	- `xxxxx_in` representa o arquivo de entrada
+	- Ele lê o arquivo e remove o conteúdo do arquivo
+		- Justamente para receber futuras solicitações pelo mesmo arquivo
 
 ## Shell
 
@@ -173,7 +176,7 @@ O que o meu shell precisa fazer?
 - Receber o código do usuário
 - Executar o código do usuário
 - Iterar sobre o resultado do código
-    - Iterar em partes (pegando X documentos por vez)
+	- Iterar em partes (pegando X documentos por vez)
 
 Em outras palavras, eu preciso acoplar o código do usuário ao código do shell.  
 
@@ -290,7 +293,7 @@ Vamos ao passo a passo de como obter isto:
 1. Análisar o código do usuário com AST
 2. Inserir o conteúdo do módulo dentro de uma função pré montada
 3. Encapsular a última expressão em um `return`
-    - Apenas fazer isto se for uma expressão que retorna valor
+	- Apenas fazer isto se for uma expressão que retorna valor
 
 O video seguinte demonstra a transformação que está sendo feita de certa forma.  
 

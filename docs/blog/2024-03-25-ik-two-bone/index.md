@@ -29,16 +29,18 @@ Em outras palavras, a base do braço até o ponto desejado é maior ou menor que
 ![Braço estendido com vetor para um ponto fora do alcance](./arm_extended_vec.svg)  
 
 Podemos descobrir a distância entre dois pontos se calcularmos o vetor entre eles e depois usarmos a clássica formúla para distância. Resumidamente:  
-- `P2-P1`
+
+-`P2-P1`
 - `√(x²+y²)`
 
 Sabendo disso podemos calcular as seguintes distâncias:  
-- `A` -> `T`
-  - Distância até posição desejada
+
+-`A` -> `T`
+	- Distância até posição desejada
 - `A` -> `B`
-  - Tamanho do osso 1
+	- Tamanho do osso 1
 - `B` -> `C`
-  - Tamanho do osso 2
+	- Tamanho do osso 2
 
 Agora podemos verificar justamente se está dentro ou fora do alcance!  
 

@@ -177,15 +177,16 @@ Por isto que precisamos utilizar comandos como `fsync` que forção o flush dos 
 Para garantir a atomicidade dessa alteração em conjunto, podemos criar um journal que irá armazenar todos os arquivos que precisam ser substituidos e seus estados.  
 
 Iremos definir 3 estados para nossos arquivos temporários:  
-- WRITE
-    - Processo pode estar copiando o arquivo original
-    - Processo pode estar alterando o arquivo temporário
+
+-WRITE
+	- Processo pode estar copiando o arquivo original
+	- Processo pode estar alterando o arquivo temporário
 - REPLACE
-    - Processo não vai fazer mais alterações no arquivo temporário
-    - Processo está substituindo o arquivo original pelo temporário
+	- Processo não vai fazer mais alterações no arquivo temporário
+	- Processo está substituindo o arquivo original pelo temporário
 - DELETE
-    - Processo já substituiu o arquivo original
-    - Processo está deletando o arquivo temporário
+	- Processo já substituiu o arquivo original
+	- Processo está deletando o arquivo temporário
 
 Os arquivos temporário caminham pelos estados na ordem WRITE, REPLACE, DELETE.  
 
@@ -288,7 +289,7 @@ Utilizamos o [PID](https://en.wikipedia.org/wiki/Process_identifier) de cada pro
 Agora precisamos garantir o tratamento de qualquer journal incompleto, para isto vamos definir a simples regra que a primeira coisa a se fazer no programa é:  
 
 - Verifica se outro jornal incompleto existe
-    - Se existir, nós iniciamos o tratamento daquele journal
+	- Se existir, nós iniciamos o tratamento daquele journal
 
 Mas como sabemos se um journal está incompleto? Como sabemos se já existe alguém fazendo o tratamento dele?  
 
@@ -310,9 +311,9 @@ Para garantir que não exista deadlock, precisamos garantir que um processo pegu
 Para isto criaremos um arquivo que chamaremos de `.global.lock`, o qual todos os processos devem tentar pegar a lock antes de iniciar as tarefas.  
 
 - Se nosso processo não conseguir a lock do `.global.lock`
-    - Existe um processo pegando locks, devemos aguardar
+	- Existe um processo pegando locks, devemos aguardar
 - Caso contrário
-    - Nós podemos pegar as locks que são necessárias para nossa tarefa
+	- Nós podemos pegar as locks que são necessárias para nossa tarefa
 
 É importante que essa lock seja liberada após aquele processo pegar as locks que precisa (ou falhar em pegar), caso contrário diversos processos podem acabar esperando pela liberação da `.global.lock`.  
 

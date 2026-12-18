@@ -16,7 +16,8 @@ E eu preciso passar a limpo o conhecimento básico que eu possuo, para melhor ga
 É difícil falar de forward kinematics (FK) e inverse kinematics (IK) sem entender braços robóticos, pois foi o primeiro uso destas lógicas.  
 
 Para entender melhor um braço, vamos dividi-lo em 4 partes:  
-- Base
+
+-Base
 - Limbs (membros)
 - Joints (articulações)
 - End effector (mão do braço)  
@@ -32,11 +33,12 @@ A parte que mais damos atenção quando falamos de FK e IK são joints, pois ela
 
 ## FK & IK
 
-Se tivessemos que resumir cada assunto, seria algo por parte de:
+Se tivessemos que resumir cada assunto, seria algo por parte de:  
+
 - Forward kinematics
-    - Foca em descobrir o estado da mão, dado que o braço está em certo estado.  
+	- Foca em descobrir o estado da mão, dado que o braço está em certo estado.  
 - Inverse kinematics
-    - Foca em descobrir o estado do braço, dado que deseja a mão em certa estado.  
+	- Foca em descobrir o estado do braço, dado que deseja a mão em certa estado.  
 
 !!!note
 	Quando eu digo "estado", estou me referindo a posição e rotação dos respectivos componentes.
@@ -64,14 +66,14 @@ Para começar nosso experimento, podemos rotacionar o end effector (mão) por 90
 ![Mão rotacionada 90 graus](robotic_arm_state_2.svg)  
 
 - End effector
-    - Rotação local: 90º
-    - Rotação global: 90º
+	- Rotação local: 90º
+	- Rotação global: 90º
 - Joint 2
-    - Rotação local: 0º
-    - Rotação global: 0º
+	- Rotação local: 0º
+	- Rotação global: 0º
 - Joint 1
-    - Rotação local: 0º
-    - Rotação global: 0º
+	- Rotação local: 0º
+	- Rotação global: 0º
 
 Podemos ver que rotacionar um ponto localmente não afeta os anteriores (os pais). Também importante notar que rotação local sempre irá afetar a rotação global daquele ponto.  
 
@@ -80,14 +82,14 @@ Mas se tivessemos rotacionado a joint 2 por 90 graus?
 ![Joint 2 rotacionada 90 graus](robotic_arm_state_3.svg)  
 
 - End effector
-    - Rotação local: 0º
-    - Rotação global: 90º
+	- Rotação local: 0º
+	- Rotação global: 90º
 - Joint 2
-    - Rotação local: 90º
-    - Rotação global: 90º
+	- Rotação local: 90º
+	- Rotação global: 90º
 - Joint 1
-    - Rotação local: 0º
-    - Rotação global: 0º
+	- Rotação local: 0º
+	- Rotação global: 0º
 
 Notamos que rotacionar localmente um ponto, afeta a rotação global dos pontos seguintes pela mesma quantidade.  
 
@@ -96,14 +98,14 @@ Se rotacionarmos localmente o end effector por -90 graus?
 ![End effector rotacionada -90 graus](robotic_arm_state_4.svg)  
 
 - End effector
-    - Rotação local: -90º
-    - Rotação global: 0º
+	- Rotação local: -90º
+	- Rotação global: 0º
 - Joint 2
-    - Rotação local: 90º
-    - Rotação global: 90º
+	- Rotação local: 90º
+	- Rotação global: 90º
 - Joint 1
-    - Rotação local: 0º
-    - Rotação global: 0º
+	- Rotação local: 0º
+	- Rotação global: 0º
 
 Nós conseguimos voltar a rotação global do end effector para 0º pois rotacionar localmente sempre afeta o global do mesmo ponto.  
 
@@ -122,14 +124,14 @@ O que aconteceria se rotacionarmos a joint 1 por 90 graus?
 ![Joint 1 rotacionada 90 graus](robotic_arm_state_5.svg)  
 
 - End effector
-    - Rotação local: -90º
-    - Rotação global: 90º
+	- Rotação local: -90º
+	- Rotação global: 90º
 - Joint 2
-    - Rotação local: 90º
-    - Rotação global: 180º
+	- Rotação local: 90º
+	- Rotação global: 180º
 - Joint 1
-    - Rotação local: 90º
-    - Rotação global: 90º
+	- Rotação local: 90º
+	- Rotação global: 90º
 
 Podemos ver que afetamos a rotação global de todos os pontos seguintes, aumentando eles por 90 graus.  
 
@@ -140,20 +142,20 @@ Lembra quando falei que forward kinematics "foca em descobrir o estado da mão, 
 Vamos supor que temos 5 pontos (ponto 1 é a base):
 
 - Ponto 5
-    - Rotação local: -90º
-    - Rotação global: ?
+	- Rotação local: -90º
+	- Rotação global: ?
 - Ponto 4
-    - Rotação local: 0º
-    - Rotação global: ?
+	- Rotação local: 0º
+	- Rotação global: ?
 - Ponto 3
-    - Rotação local: 180º
-    - Rotação global: ?
+	- Rotação local: 180º
+	- Rotação global: ?
 - Ponto 2
-    - Rotação local: 0º
-    - Rotação global: ?
+	- Rotação local: 0º
+	- Rotação global: ?
 - Ponto 1
-    - Rotação local: 90º
-    - Rotação global: ?
+	- Rotação local: 90º
+	- Rotação global: ?
 
 E que nós queremos descobrir para onde cada ponto está apontando.  
 
@@ -175,20 +177,20 @@ Rotação global do ponto 5: `270º + -90º = 180º`
 	Ponto 3 com 90 graus a mais faria com que ponto 4 tivesse mais 90 graus...  
 
 - Ponto 5
-    - Rotação local: -90º
-    - Rotação global: 180º
+	- Rotação local: -90º
+	- Rotação global: 180º
 - Ponto 4
-    - Rotação local: 0º
-    - Rotação global: 270º
+	- Rotação local: 0º
+	- Rotação global: 270º
 - Ponto 3
-    - Rotação local: 180º
-    - Rotação global: 270º
+	- Rotação local: 180º
+	- Rotação global: 270º
 - Ponto 2
-    - Rotação local: 0º
-    - Rotação global: 90º
+	- Rotação local: 0º
+	- Rotação global: 90º
 - Ponto 1
-    - Rotação local: 90º
-    - Rotação global: 90º
+	- Rotação local: 90º
+	- Rotação global: 90º
 
 ## References
 

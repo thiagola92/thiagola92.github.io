@@ -53,7 +53,7 @@ Normalmente se imaginaria canais de texto e canais de voz, mas acontece que quas
 - Canal de texto de um server
 - Canal de voz de um server
 - Categorizador dos servers
-    - Sabe aquilo para você botar diversos canais de voz/texto em categorias?
+	- Sabe aquilo para você botar diversos canais de voz/texto em categorias?
 - Threads
 - Mensagem privada entre usuários
 - Mensagem em um grupo

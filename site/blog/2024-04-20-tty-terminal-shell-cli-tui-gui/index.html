@@ -4082,8 +4082,8 @@ Em outras palavras: Pode ter informação incorreta!  </p>
 <p>Fim! Pode ir para a próxima sessão, ao menos que você queira saber o que diabos é uma teletype.  </p>
 <p><img alt="Rosto curioso" src="./curious.svg" />  </p>
 <p>Já notou que muitas coisas no computador possuem o nome de objetos que existem fora do computador?  </p>
-<p>Acontece que o nome é dado baseado nestes objetos para ajudar usuários a entenderem melhor o uso deles no computador! Por exemplo:<br />
-- file
+<p>Acontece que o nome é dado baseado nestes objetos para ajudar usuários a entenderem melhor o uso deles no computador! Por exemplo:  </p>
+<p>-file
 - folder
 - trash can
 - window  </p>
@@ -4103,18 +4103,16 @@ O primeiro utilizado para escrever em papel e o segundo utilizado para enviar <a
 <p>Este video mostra uma teletype recebendo e enviando dados de/a um terminal:<br />
 <a href="https://www.youtube.com/watch?v=S81GyMKH7zw">https://www.youtube.com/watch?v=S81GyMKH7zw</a>  </p>
 <p>Por isto que o termo TTY era utilizado para referência aparelhos enviando/recebendo (input/output) mensagem do computador.  </p>
-<p>Algumas linguagens até incluem código para fazer essa verificação:
-- C
-    -   ```C
-        #include <unistd.h></p>
-<div class="language-text highlight"><pre><span></span><code>    isatty(fildes);
-    ```
-</code></pre></div>
+<p>Algumas linguagens até incluem código para fazer essa verificação:  </p>
 <ul>
-<li>Python<ul>
+<li>C<ul>
 <li>
-<p>```python
-    import os</p>
+<p>```C
+    #include <unistd.h></p>
+<p>isatty(fildes);
+<code>- Python
+    -</code>python
+import os</p>
 <p>os.isatty(fd)
 <code>- NodeJS
     -</code>javascript
@@ -4152,25 +4150,37 @@ Mas caso queira outro video mostrando melhor um terminal:<br />
 <h2 id="shell">Shell<a class="headerlink" href="#shell" title="Permanent link">&para;</a></h2>
 <p><em>(<a href="https://en.wikipedia.org/wiki/Shell_script">https://en.wikipedia.org/wiki/Shell_script</a>)</em>  </p>
 <p>Um <strong>programa</strong> responsável por ficar em loop esperando <strong>comandos</strong> do usuário para serem executados.  </p>
-<p>Comandos podem ser:
-    - Programas
-        - <code>echo</code>
-        - <code>ls</code>
-        - <code>touch</code>
-        - <code>mkdir</code>
-        - Buscados em lugares pré definidos (<code>/bin</code>, <code>/usr/bin</code>, ...)
-            - Use <code>echo $PATH</code> para ver a lista de lugares a se olhar
-    - Comandos do próprio shell
-        - <code>type</code>
-        - <code>which</code>
-        - <code>help</code>
-        - <code>man</code>
-        - Estes existem dentro do shell e não precisam ser buscados.
-    - Shell functions
-    - Aliases
-        - Comandos definidos por nós, construido de outros comandos</p>
-<p>Existem variações e alternativas de shell:<br />
-- <a href="https://www.gnu.org/software/bash/">Bash</a>
+<p>Comandos podem ser:</p>
+<ul>
+<li>Programas<ul>
+<li><code>echo</code></li>
+<li><code>ls</code></li>
+<li><code>touch</code></li>
+<li><code>mkdir</code></li>
+<li>Buscados em lugares pré definidos (<code>/bin</code>, <code>/usr/bin</code>, ...)  <ul>
+<li>Use <code>echo $PATH</code> para ver a lista de lugares a se olhar</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Comandos do próprio shell<ul>
+<li><code>type</code></li>
+<li><code>which</code></li>
+<li><code>help</code></li>
+<li><code>man</code><ul>
+<li>Estes existem dentro do shell e não precisam ser buscados.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Shell functions</li>
+<li>Aliases<ul>
+<li>Comandos definidos por nós, construido de outros comandos</li>
+</ul>
+</li>
+</ul>
+<p>Existem variações e alternativas de shell:  </p>
+<p>-<a href="https://www.gnu.org/software/bash/">Bash</a>
 - <a href="https://www.zsh.org/">Zsh</a>
 - <a href="https://fishshell.com/">Fish</a></p>
 <p><img alt="Shell" src="./shell.svg" />  </p>
@@ -4178,8 +4188,8 @@ Mas caso queira outro video mostrando melhor um terminal:<br />
 <p><strong>C</strong>ommand-<strong>l</strong>ine <strong>i</strong>nterface<br />
 <em>(<a href="https://en.wikipedia.org/wiki/Command-line_interface">https://en.wikipedia.org/wiki/Command-line_interface</a>)</em>  </p>
 <p>É uma interface, ou seja, maneira do programa dar mais controle ao usuário sobre o programa.  </p>
-<p>Está interface se basea no usuário passar flags e mais informações em conjunto ao comando, dessa maneira mudando o comportamento do commando. Por exemplo, o programa <code>ls</code> disponibiliza diversas flags para alterar o comportamento:<br />
-- <code>ls</code>
+<p>Está interface se basea no usuário passar flags e mais informações em conjunto ao comando, dessa maneira mudando o comportamento do commando. Por exemplo, o programa <code>ls</code> disponibiliza diversas flags para alterar o comportamento:  </p>
+<p>-<code>ls</code>
     - Lista tudo no diretório atual mas ignora os começando com <code>.</code>
 - <code>ls -a</code>
     - Lista tudo no diretório atual e <strong>não</strong> ignora os começando com <code>.</code>

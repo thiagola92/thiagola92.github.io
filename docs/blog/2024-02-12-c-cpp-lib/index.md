@@ -6,14 +6,14 @@ tags: [c, c++, libs, lib]
 # C/C++ Libs
 
 - Durante a faculdade eu aprendi C
-    - Abri Visual Studio
-    - Escrevi código em C
-    - Executei
+	- Abri Visual Studio
+	- Escrevi código em C
+	- Executei
 
 - Recentemente eu usei C++ no projeto Godot
-    - Segui instrução do Godot para configurar o VSCode
-    - Escrevi código em C++
-    - Executei
+	- Segui instrução do Godot para configurar o VSCode
+	- Escrevi código em C++
+	- Executei
 
 Em ambos os casos eu nunca aprendi direito sobre bibliotecas... Notei claramente quando segui as instruções de projeto para **Build from Source** e não sabia mais o que fazer com os arquivos `.a` e `.so` gerados.  
 
@@ -48,15 +48,15 @@ Eu já mencionei linker duas vezes, para entender o que ele é precisamos olhar 
 Um resumo seria:
 
 - Preprocessor
-    - Responsável por fazer pré processamentos, o mais popular é a substituição de `#include` pelo código dentro dos headers (`.h`).
-    - A saída dessa etapa é conhecida como [translation unit](https://en.wikipedia.org/wiki/Translation_unit_%28programming%29) (ainda é código C).
+	- Responsável por fazer pré processamentos, o mais popular é a substituição de `#include` pelo código dentro dos headers (`.h`).
+	- A saída dessa etapa é conhecida como [translation unit](https://en.wikipedia.org/wiki/Translation_unit_%28programming%29) (ainda é código C).
 - Compiler
-    - Responsável por converter o código C para código assembly.
+	- Responsável por converter o código C para código assembly.
 - Assembler
-    - Responsável por converter o código assembly para um [object code](https://en.wikipedia.org/wiki/Object_code), ele é formado de código de máquina (código especifico para rodar naquela máquina) e "referências" a serem encontradas.
-        - Por exemplo, você pode referênciar a função `void do_it()` mas ela não estar neste arquivo `.c`.
+	- Responsável por converter o código assembly para um [object code](https://en.wikipedia.org/wiki/Object_code), ele é formado de código de máquina (código especifico para rodar naquela máquina) e "referências" a serem encontradas.
+		- Por exemplo, você pode referênciar a função `void do_it()` mas ela não estar neste arquivo `.c`.
 - Linker
-    - Responsável por encontrar as referências de um arquivo e linkar elas, a saída é justamente o executável final.
+	- Responsável por encontrar as referências de um arquivo e linkar elas, a saída é justamente o executável final.
 
 ## Project from Zero
 

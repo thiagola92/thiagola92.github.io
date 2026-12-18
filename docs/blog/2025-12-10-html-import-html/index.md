@@ -32,12 +32,12 @@ importante.
 Vamos analisar 3 tipos de reutilização que HTML fornece:
 
 - Reutilização de elemento
-    - [Custom Elements](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements)
+	- [Custom Elements](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements)
 - Reutilização de grupo de elementos
-    - [`<template>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/template),
+	- [`<template>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/template),
     [`<slot>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/slot)
 - Reutilização de documento
-    - [`<iframe>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe)
+	- [`<iframe>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe)
 
 ## Reusing element
 
@@ -210,12 +210,12 @@ A primeira vista nós podemos até pensar que ele é a melhor opção para reuti
 A melhor maneira de fazer isso é tratando elas como outras páginas, isto faz elas passarem por todas as burocracias esperadas de comunicação entre páginas. Algumas delas sendo:  
 
 - Funções costumam atuar apenas dentro do próprio documento.
-    - `getElementById()`
-    - `getElementsByClassName()`
-    - `getElementsByTagName()`
-    - ...
+	- `getElementById()`
+	- `getElementsByClassName()`
+	- `getElementsByTagName()`
+	- ...
 - Só é possível acessar o documento de páginas com a mesma `origin`.
-    - Abrir um arquivo HTML localmente não conta como mesma `origin`.
+	- Abrir um arquivo HTML localmente não conta como mesma `origin`.
 
 O primeiro caso não é um grande problema, você apenas teria que pegar o documento da `<iframe>` e fazer a busca dentro dele.  
 
@@ -264,7 +264,8 @@ blogPost.innerHTML = await response.text()
 <details>
     <summary>Curiosidade: HTML possui diversos elementos que são capazes de fazer a mesma tarefa que outros elementos.</summary>
 
-Por exemplo, note como `<object>` e `<embed>` são extremamente genéricos:
+Por exemplo, note como `<object>` e `<embed>` são extremamente genéricos:  
+
 - `<img>`, `<object>`, `<embed>`: Conseguem exibir images
 - `<video>`, `<object>`, `<embed>`: Conseguem exibir video
 - `<iframe>`, `<object>`, `<embed>`: Conseguem exibir conteúdo de outra página

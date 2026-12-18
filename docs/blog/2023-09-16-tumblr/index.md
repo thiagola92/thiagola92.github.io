@@ -12,16 +12,17 @@ E a pior parte é que foram funcionalidades importantes para um site de blogs!
 
 ![Imagem ilustrativa. Uma caneta escrevendo num papel, no papel tem diversas linhas e uma delas é um video 🤣](./text_editor.svg)
 
-Primeiro preciso falar dos 3 editores de texto que o Tumblr fornece:
+Primeiro preciso falar dos 3 editores de texto que o Tumblr fornece:  
+
 - Rich Text (default)
-    - **Positivo**: Os criadores do site gastaram tempo planejando como melhor te passar a habilidade de escrever texto em negrito/itálico ou como inserir links/imagens/videos.  
-    - **Negativo**: Não existe garantia que possa mover seu texto para outros blogs sem perder qualidade, as chances de estar preso ao Tumblr são altas.  
+	- **Positivo**: Os criadores do site gastaram tempo planejando como melhor te passar a habilidade de escrever texto em negrito/itálico ou como inserir links/imagens/videos.  
+	- **Negativo**: Não existe garantia que possa mover seu texto para outros blogs sem perder qualidade, as chances de estar preso ao Tumblr são altas.  
 - HTML
-    - **Positivo**: Todos os websites são feitos utilizando HTML, então o único limite do que se pode fazer é o quanto o Tumblr limitou de utilização.  
-    - **Negativo**: Não é prático de escrever ou alterar sem ajuda de editores de texto modernos.  
+	- **Positivo**: Todos os websites são feitos utilizando HTML, então o único limite do que se pode fazer é o quanto o Tumblr limitou de utilização.  
+	- **Negativo**: Não é prático de escrever ou alterar sem ajuda de editores de texto modernos.  
 - Markdown
-    - **Positivo**: Criada para providênciar formatação ao texto sem dificultar a legibilidade. Por baixo dos panos faz uma conversão para HTML, então também é normal ver essa linguagem aceitar funcionalidade do HTML.  
-    - **Negativo**: Relativamente limitado de como se pode formatar seu texto.  
+	- **Positivo**: Criada para providênciar formatação ao texto sem dificultar a legibilidade. Por baixo dos panos faz uma conversão para HTML, então também é normal ver essa linguagem aceitar funcionalidade do HTML.  
+	- **Negativo**: Relativamente limitado de como se pode formatar seu texto.  
 
 Na minha cabeça HTML e Markdown parecem existir apenas para enfeitar, eles não parecem dar suporte para nada que não seja possível no Rich Text. Funcionalidades simples como a linha horizontal não são implementadas e apenas recebemos o aviso:
 
@@ -44,9 +45,9 @@ Primeiro vamos deixar claro que é um bom senso na vida **não** alterar algo qu
 O problema que me deparei foi que ao trocar de editor de texto, nem todas as funcionalidades dos editores de texto são conversiveis entre eles, e não parece ter uma regra do que vai acontecer com a funcionalidade quando você trocar. Exemplos:  
 
 - **Rich text to HTML/Markdown**
-    - A funcionalidade "read more" vai ser **removido**.  
+	- A funcionalidade "read more" vai ser **removido**.  
 - **Rich text to Markdown**
-    - Texto em Lucille vai ficar **invisível durante a edição** porém ainda vai estar presente quando publicado.
+	- Texto em Lucille vai ficar **invisível durante a edição** porém ainda vai estar presente quando publicado.
 
 Se você decidir voltar para o editor de texto anterior, você pode ter perdido algo da formatação ou pode ter se mantido.  
 
@@ -90,5 +91,4 @@ Como não conseguir reproduzir, pode ter sido um bug do dia...
 
 No final das contas, todas essas chatisses me levaram a experimentar outras maneiras de compartilhar conteúdo. Ainda não estou completamente feliz mas está me satisfazendo.  
 
-**Observação**: Recentemente eu descobri que Tumblr tinha sido comprado pela mesma empresa do [Wordpress](https://en.wikipedia.org/wiki/WordPress.com) então isso deve explicar o pouco carinho que o website tem recebido em questão de funcionalidade.  
-
+**Observação**: Recentemente eu descobri que Tumblr tinha sido comprado pela mesma empresa do [Wordpress](https://en.wikipedia.org/wiki/WordPress.com) então isso deve explicar o pouco carinho que o website tem recebido em questão de funcionalidade.

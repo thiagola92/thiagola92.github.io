@@ -149,13 +149,14 @@ Pode parecer estranho a primeira vista mas não precisamos armazenar a senha par
 
 Existem **funções hash criptográficas** que produzem saídas com propriedades que nos ajudam a conferir se a senha de um usuário está correta.  
 
-Propriedades que nos interessão nessas funções:
+Propriedades que nos interessão nessas funções:  
+
 - Dada uma entrada de bytes, sempre produz a mesma saída de bytes
-    - Nada de especial aqui, apenas está garantindo que não é afetado por outro fatores aleatórios (tempo, temperatura, etc)
+	- Nada de especial aqui, apenas está garantindo que não é afetado por outro fatores aleatórios (tempo, temperatura, etc)
 - Não existe função que reverte a operação
-    - Em outras palavras, tendo a saída de bytes da função você não consegue saber a entrada que foi dada para a função hash (sem ir chutando todas as possibilidades)
+	- Em outras palavras, tendo a saída de bytes da função você não consegue saber a entrada que foi dada para a função hash (sem ir chutando todas as possibilidades)
 - Qualquer mudança na entrada de bytes gera uma saída de bytes muito diferente
-    - A ideia é que as pessoas não devem saber que as entradas são parecidas a partir da saída
+	- A ideia é que as pessoas não devem saber que as entradas são parecidas a partir da saída
 
 Diversas funções hash criptográficas existem, cada uma com o próprio algoritmo.  
 No nosso caso vamos utilizar o algoritmo sha256 para os exemplos!  

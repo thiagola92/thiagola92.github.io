@@ -127,7 +127,8 @@ Por que precisamos definir? Em bibliotecas do Windows, muitas vezes pode se enco
 #endif
 ```
 
-Onde `LIB_API` é substituido por:
+Onde `LIB_API` é substituido por:  
+
 - `__declspec(dllexport)` quando criando uma biblioteca dinânmica
 - `__declspec(dllimport)` quando importando uma biblioteca dinâmica
 - nada quando é uma biblioteca estática

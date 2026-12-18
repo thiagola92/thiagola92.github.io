@@ -11,7 +11,6 @@ Eu passei um dia inteiro curioso para saber o como funcionava contagem por refer
 
 Até que por acaso esbarrei em um comentário de um video que simplesmente explica **muito** bem.
 
-
 > I've been following along in the course, but this particular video contains a lot of misinformation about Godot's internals. I'll clarify below:
 > 
 > All variables defined in Godot's scripting API are wrapped in an object called a Variant. Each Variant is capable of storing different data types (int, string, bool, Object, Array, Dictionary, Color, Transform, etc.). You can see a list of the supported types `TYPE_*` enum values in the @GlobalScope class API documentation. This Variant class is why GDScript is able to change variable data types dynamically. Internally, every variable is a Variant. When you specify that a variable is typed and can only contain a single type, it is the GDScript language implementation, not Godot Engine, that blocks the type change.
@@ -29,13 +28,13 @@ Até que por acaso esbarrei em um comentário de um video que simplesmente expli
 > As for reference counting, that is ONLY supported in Object classes that extend the Reference class. The top of the class hierarchy looks a bit like this...
 > 
 > - Object  
->   - Node  
->     - CanvasItem  
->       - Node2D  
->       - Control  
->     - Spatial  
->   - Reference  
->     - Resource  
+> 	- Node  
+> 		- CanvasItem  
+> 			- Node2D  
+> 			- Control  
+> 		- Spatial  
+> 	- Reference  
+> 		- Resource  
 > 
 > So, Object has only direct new/free methods for allocating and deleting memory. Node and its subtypes can allocate memory, but 1) they can `.free()` immediately just like Objects or `.queue_free()` to schedule their deletion till the next frame (where you can more safely delete a large group of nodes at once), and 2) if you delete a Node, it also deletes all of that Node's children, so an entire tree of nodes can be deleted just by deleting the root node of that tree. With Reference, you never delete it directly. It just auto-deletes when you stop having any references to it due to the fact that it actually DOES do reference-counting.
 > 
@@ -53,5 +52,4 @@ Até que por acaso esbarrei em um comentário de um video que simplesmente expli
 ## Reference
 
 - [Video com o comentário](https://www.youtube.com/watch?v=9LaB6wbZepg)  
-- [A pessoa do comentário tem um canal que fala bem sobre Godot](https://www.youtube.com/channel/UC7uU5XaPB9uYKlowYOhEHnA)  
-
+- [A pessoa do comentário tem um canal que fala bem sobre Godot](https://www.youtube.com/channel/UC7uU5XaPB9uYKlowYOhEHnA)

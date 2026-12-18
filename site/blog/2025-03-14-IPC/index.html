@@ -4131,16 +4131,20 @@ processos não precisa ser complicado.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Inclusive, é como eu implementei <a href="https://github.com/thiagola92/Mondot">Mondot</a>
-(GUI para MongoDB).\</p>
+(GUI para MongoDB).  </p>
 </div>
 <p>Exemplo:</p>
 <ul>
-<li>Processo 1</li>
+<li>Processo 1<ul>
 <li>Constantemente verifica se o arquivo possui conteúdo</li>
 <li>Se notar que possui, exibe o conteúdo na tela e esvazia o arquivo</li>
-<li>Processo 2</li>
+</ul>
+</li>
+<li>Processo 2<ul>
 <li>Constantemente verifica se o arquivo está vazio</li>
 <li>Se notar que está vazio, escreve conteúdo no arquivo</li>
+</ul>
+</li>
 </ul>
 <div class="language-C highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdlib.h&gt;</span>
@@ -4228,16 +4232,17 @@ Linux temos:</p>
 </ul>
 <p>Utilizaremos <code>lockf</code> para aprimorar o exemplo utilizado para arquivos:</p>
 <ul>
-<li>Processo 1</li>
+<li>Processo 1<ul>
 <li>Constantemente:<ul>
 <li>Espera obter a trava para o arquivo</li>
 <li>Verifica se o arquivo possui conteúdo</li>
 <li>Libera a trava do arquivo <strong>se ele não tiver</strong></li>
 </ul>
 </li>
-<li>Se notar que possui, exibe o conteúdo na tela, esvazia o arquivo e <strong>libera
-    a trava</strong></li>
-<li>Processo 2</li>
+<li>Se notar que possui, exibe o conteúdo na tela, esvazia o arquivo e <strong>libera a trava</strong></li>
+</ul>
+</li>
+<li>Processo 2<ul>
 <li>Constantemente:<ul>
 <li>Espera obter a trava para o arquivo</li>
 <li>Verifica se o arquivo possui conteúdo</li>
@@ -4245,6 +4250,8 @@ Linux temos:</p>
 </ul>
 </li>
 <li>Se notar que está vazio, escreve conteúdo no arquivo e <strong>libera a trava</strong></li>
+</ul>
+</li>
 </ul>
 <div class="language-C highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;fcntl.h&gt;</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
@@ -4420,14 +4427,14 @@ do sistema operacional. No caso do Linux:</p>
 <div class="admonition info">
 <p class="admonition-title">Info</p>
 <p>Quando executando um programa pelo terminal, se você apertar <code>Ctrl+C</code> o signal
-enviado para o processo é o <code>SIGINT</code>.\</p>
+enviado para o processo é o <code>SIGINT</code>.  </p>
 </div>
 <p>Fica a sua escolha se você deseja sobreescrever o comportamento de um signal
 (caso ele tenha um comportamento padrão).</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>Existem dois signals que não podem ter o comportamento sobreescrito: <code>SIGKILL</code> e
-<code>SIGSTOP</code>.\</p>
+<code>SIGSTOP</code>.  </p>
 </div>
 <p>Quando um Signal é recebido pelo seu processo, o kernel pausa o fluxo normal do
 seu programa para executar a função que você definiu para aquele signal. Caso
@@ -4439,19 +4446,23 @@ não podemos acessar o espaço de memória de outro processo.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Porém se estivermos utilizando para comunicação entre threads, enviar o endereço
-de um dado específico é bem útil.\</p>
+de um dado específico é bem útil.  </p>
 </div>
 <p>Existem dois signals reservados para o uso da aplicação/usuário: <code>SIGUSR1</code> e
 <code>SIGUSR2</code>. Podemos utiliza-los para a comunicação de nossos processo.</p>
 <p>Por exemplo, enviar um número entre processos:</p>
 <ul>
-<li>Processo 1</li>
+<li>Processo 1<ul>
 <li>Exibe o PID no terminal</li>
 <li>Espera em loop pelo signal com o número</li>
 <li>Encerrar ao receber o número</li>
-<li>Processo 2</li>
+</ul>
+</li>
+<li>Processo 2<ul>
 <li>Lê o PID passado por argumento</li>
 <li>Envia o número para o processo desejado utilizadno o signal <code>SIGUSR1</code></li>
+</ul>
+</li>
 </ul>
 <div class="language-C highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;signal.h&gt;</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdbool.h&gt;</span>
@@ -4585,7 +4596,7 @@ processo (e outras informações relacionadas ao arquivo).</p>
 entrega um file descriptor. Este file descriptor é como se fosse um ticket que
 permite você pedir ao sistema operacional por interações com aquele arquivo ("Oi
 sistema operacional, eu gostaria de escrever no arquivo relacionado a este
-ticket").\</p>
+ticket").  </p>
 </div>
 <p>Começamos com o mínimo de IPC quando utilizando <code>pipe()</code> com <code>fork()</code>:</p>
 <div class="language-C highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
@@ -4742,14 +4753,18 @@ esperando alguém para ler.  </p>
 <p>Enquanto não tiver ninguém escrevendo no pipe, o comando <code>read()</code> irá ficar em
 loop esperando alguém começar a escrever.</p>
 <ul>
-<li>Processo 1</li>
+<li>Processo 1<ul>
 <li>Tenta criar o named pipe com devidas permissões</li>
 <li>Abre o named pipe para escrita</li>
 <li>Escreve no arquivo a mensagem</li>
-<li>Processo 2</li>
+</ul>
+</li>
+<li>Processo 2<ul>
 <li>Tenta criar o named pipe com devidas permissões</li>
 <li>Abre o named pipe para leitura</li>
 <li>Le do arquivo a mensagem</li>
+</ul>
+</li>
 </ul>
 <div class="language-C highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;unistd.h&gt;</span>
@@ -4893,7 +4908,7 @@ para ele:</p>
 <p>Eu repito, o primeiro campo <strong>deve</strong> ser um número POSITIVO.</p>
 <p>Mesmo que o receptor vá utilizar 0, por querer qualquer mensagem, você como
 emissor deve botar um número positivo.</p>
-<p>A fila não permite que você bote mensagens com o primeiro campo zero...\</p>
+<p>A fila não permite que você bote mensagens com o primeiro campo zero...  </p>
 </div>
 <p>O <strong>segundo campo</strong> da estrutura pode ser qualquer tipo, pois no momento de
 inserção na fila você irá informar o tamanho dos dados seguintes ao <code>long</code>.</p>
@@ -4943,23 +4958,30 @@ formato Y... Quem ler dessa fila tera sérios erros.</p>
 <p>Para evitar isto, uma fila é identificada por uma chave (do tipo <code>long</code>) que é
 gerada apartir de duas informações:</p>
 <ul>
-<li><code>pathname</code> que é um caminho para um arquivo que identifica essa aplicação</li>
-<li>Normalmente o caminho esperado da aplicação:
-    <code>/home/thiagola92/.local/bin/application</code></li>
+<li><code>pathname</code> que é um caminho para um arquivo que identifica essa aplicação<ul>
+<li>Normalmente o caminho esperado da aplicação: <code>/home/thiagola92/.local/bin/application</code></li>
 <li>O arquivo precisa existir, caso contrário irá falhar</li>
-<li><code>proj_id</code> que é um inteiro (onde os 8 menores bits são utilizados)</li>
+</ul>
+</li>
+<li><code>proj_id</code> que é um inteiro (onde os 8 menores bits são utilizados)<ul>
 <li>Normalmente pessoas botam uma letra qualquer: <code>'A'</code> ou <code>'b'</code></li>
+</ul>
+</li>
 </ul>
 <p>As chances de duas aplicações formarem a mesma chave é bem baixo.</p>
 <p>Vamos aos códigos</p>
 <ul>
-<li>Processo 1</li>
+<li>Processo 1<ul>
 <li>Cria a message queue</li>
 <li>Escreve mensagem na fila</li>
-<li>Processo 2</li>
+</ul>
+</li>
+<li>Processo 2<ul>
 <li>Acessa a message queue</li>
 <li>Le mensagem da fila</li>
 <li>Destroi a fila</li>
+</ul>
+</li>
 </ul>
 <div class="language-C highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
 </span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;sys/ipc.h&gt;</span>

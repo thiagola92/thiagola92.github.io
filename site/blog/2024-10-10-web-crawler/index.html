@@ -4059,16 +4059,18 @@
 <strong>Scraper</strong>: Responsável por extrair informações importantes dos websites navegados  </p>
 <p>Crawling é essêncial para scraping, pois você não tem como conseguir extrair informações de um site sem navegar para ele antes.<br />
 Scraping não é essêncial para crawling, pois os dados do site podem ser irrelevantes para você.  </p>
-<p>Por exemplo:<br />
-- Google utiliza um crawler para navegar a internet e indexar páginas delas, porém não extrai as informações dos websites em si
+<p>Por exemplo:  </p>
+<p>-Google utiliza um crawler para navegar a internet e indexar páginas delas, porém não extrai as informações dos websites em si
 - OpenAI utiliza scraper para pegar os videos do youtube e utilizar na inteligência artificial deles</p>
-<p>Se eu tivesse que separar crawlers em categorias, seria:
-- <strong>Browser</strong>: Utilizando um browser real para crawlear
-- <strong>Raw</strong>: Simulando um browser atráves de requisições pela internet</p>
+<p>Se eu tivesse que separar crawlers em categorias, seria:  </p>
+<ul>
+<li><strong>Browser</strong>: Utilizando um browser real para crawlear</li>
+<li><strong>Raw</strong>: Simulando um browser atráves de requisições pela internet</li>
+</ul>
 <p>Hoje em dia simular um navegador é incrivelmente difícil então a maneira <strong>raw</strong> é bem menos potente e fornece muito menos funcionalidades.  </p>
 <h2 id="browser">Browser<a class="headerlink" href="#browser" title="Permanent link">&para;</a></h2>
-<p>Existem 3 ferramentas famosas de automação de navegadores:<br />
-- <a href="https://www.selenium.dev/">Selenium</a>
+<p>Existem 3 ferramentas famosas de automação de navegadores:  </p>
+<p>-<a href="https://www.selenium.dev/">Selenium</a>
 - <a href="https://pptr.dev/">Puppeteer</a>
 - <a href="https://playwright.dev/">Playwright</a></p>
 <p>É importante notar que elas todas se declaram para usos de testes, porém ainda assim são muito utilizadas para web scraping.  </p>
@@ -4145,20 +4147,30 @@ Scraping não é essêncial para crawling, pois os dados do site podem ser irrel
 <p>Ter os dados do seu site scrapeado por bots não é algo bom, pois eles geram grande tráfego e nenhum lucro (não estou falando de <a href="https://en.wikipedia.org/wiki/Ticket_resale#Automated_scalping_bots">scalping</a>).  </p>
 <p>Por isto é normal ver websites tentando identificar bots para bloquea-los e bots fingindo serem usuários normais do dia a dia.  </p>
 <p>Acontece que muitas vezes isso envolve simular comportamentos de um usuário e simular um navegador, onde ambos não são tarefas fáceis.  </p>
-<p>Aqui uma lista <strong>pequena</strong> de coisas a se pensar:
-- Simular Navegador
-    - Construir Headers
-    - Analisar HTML
-    - Executar JavaScript
-    - Variar fingerprint
-- Simular Usuário
-    - Resolver Captchas
-    - Movimento do mouse
-    - Velocidade digitando
-- Após ser bloqueado
-    - Alterar comportamento/tática
-        - Para não ser bloqueado novamente
-    - Utilizar Proxy</p>
+<p>Aqui uma lista <strong>pequena</strong> de coisas a se pensar:  </p>
+<ul>
+<li>Simular Navegador<ul>
+<li>Construir Headers</li>
+<li>Analisar HTML</li>
+<li>Executar JavaScript</li>
+<li>Variar fingerprint</li>
+</ul>
+</li>
+<li>Simular Usuário<ul>
+<li>Resolver Captchas</li>
+<li>Movimento do mouse</li>
+<li>Velocidade digitando</li>
+</ul>
+</li>
+<li>Após ser bloqueado<ul>
+<li>Alterar comportamento/tática<ul>
+<li>Para não ser bloqueado novamente</li>
+</ul>
+</li>
+<li>Utilizar Proxy</li>
+</ul>
+</li>
+</ul>
 <p>Uma da melhor maneira de saber como atacar é sabendo como os sites se protegem... O que é algo que eu tenho pouco conhecimento então vou terminar aqui 🤣.  </p>
 <h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
 <ul>

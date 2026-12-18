@@ -97,15 +97,15 @@ O que aconteceu aqui?
 - Início do programa os **4** bytes de `content` estão com zero
 - Content recebeu no **primeiro** byte o valor 97 (pois `a` == 97)
 - Printamos utilizando `content.c`
-    - Isto nos faz utilizar **um** byte
+	- Isto nos faz utilizar **um** byte
 - Printamos utilizando `content.i`
-    - Isto nos faz utilizar **4** bytes
+	- Isto nos faz utilizar **4** bytes
 - Content recebeu encheu os **4** bytes para formar o valor de -10
 - Content recebeu no **primeiro** byte o valor 97
 - Printamos utilizando `content.c`
-    - Isto nos faz utilizar **um** byte (primeiro byte está com o valor de 97)
+	- Isto nos faz utilizar **um** byte (primeiro byte está com o valor de 97)
 - Printamos utilizando `content.i`
-    - Isto nos faz utilizar **4** bytes (primeiro byte + os outros 3 bytes que não foram limpos)
+	- Isto nos faz utilizar **4** bytes (primeiro byte + os outros 3 bytes que não foram limpos)
 
 Podemos confirmar isto settando para zero antes de preenchermos.  
 

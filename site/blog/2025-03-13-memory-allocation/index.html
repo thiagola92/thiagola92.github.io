@@ -4024,7 +4024,7 @@ memória RAM para utilizarmos durante a execução do nosso programa.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Não confundir com dispositivos de armazenamentos como HDD e SSD, onde nossa
-interação com eles customa ser por escrita e leitura de arquivos.\</p>
+interação com eles customa ser por escrita e leitura de arquivos.  </p>
 </div>
 <h2 id="static-allocation">Static Allocation<a class="headerlink" href="#static-allocation" title="Permanent link">&para;</a></h2>
 <p>Se refere a alocar espaço para todos os dados que já se sabe que serão
@@ -4058,11 +4058,15 @@ necessário espaço para o literal <code>"Running"</code>, variável estática <
 código da função <code>run()</code>.</p>
 <p>A memória alocada é separada em dois segmentos:</p>
 <ul>
-<li>Data Segment</li>
+<li>Data Segment<ul>
 <li>Variáveis estáticas</li>
-<li>Text Segment</li>
+</ul>
+</li>
+<li>Text Segment<ul>
 <li>Literais</li>
 <li>Código de funções</li>
+</ul>
+</li>
 </ul>
 <p>Data segments funcionam como espaço de memória normal, onde podem ter seus
 valores atualizado/modificados.</p>
@@ -4088,7 +4092,7 @@ espaço?</p>
 externos. Isto quer dizer arriscariamos colisão entre as execuções, o que
 poderia trazer resultados diferentes.</p>
 <p>Imagine que seu código possue uma função recursiva, agora você corre o risco das
-chamadas a ela mesma alterarem uma variável que era essencial dela.\</p>
+chamadas a ela mesma alterarem uma variável que era essencial dela.  </p>
 </div>
 <h2 id="stack-allocation">Stack Allocation<a class="headerlink" href="#stack-allocation" title="Permanent link">&para;</a></h2>
 <p>Se refere a alocar espaço na <strong>Stack</strong>.</p>
@@ -4119,7 +4123,7 @@ de compilação.</p>
 </span></code></pre></div>
 <p>Quando uma função é chamada, o programa insere na Stack variáveis daquela
 função.</p>
-<p>No caso da <code>func1()</code>: <code>a</code>, <code>b</code>.\
+<p>No caso da <code>func1()</code>: <code>a</code>, <code>b</code>.<br />
 No caso da <code>func2()</code>: <code>a</code>, <code>b</code>, <code>x</code>, <code>y</code>.</p>
 <p>Ao sair da função, o programa remove esses valores da Stack.</p>
 <p>É importante notar que como o espaço da Stack já foi alocada no início do
@@ -4236,12 +4240,18 @@ conseguir detectar que a memória não está mais sendo usada e libera-la.</p>
 linguagens que possuem Garbage Collector embutido.</p>
 <p>Pode não ser tão claro notar estes pedidos de alocação:</p>
 <ul>
-<li>Python</li>
+<li>Python<ul>
 <li><code>example = []</code></li>
-<li>GDScript</li>
+</ul>
+</li>
+<li>GDScript<ul>
 <li><code>var example = []</code></li>
-<li>Java</li>
+</ul>
+</li>
+<li>Java<ul>
 <li><code>Obj example = new ArrayList&lt;Obj&gt;();</code></li>
+</ul>
+</li>
 </ul>
 </div>
 <p>É possível implementar um Garbage Collector em linguagens que não possuem um
@@ -4250,8 +4260,8 @@ não utiliza-lo e vazamento de memória pode acontecer de qualquer maneira.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Por exemplo, para a linguagem de programação C podemos encontrar este pequeno
-projeto:\
-<a href="https://github.com/orangeduck/tgc\">https://github.com/orangeduck/tgc\</a></p>
+projeto:<br />
+<a href="https://github.com/orangeduck/tgc">https://github.com/orangeduck/tgc</a>  </p>
 </div>
 <p>A grande desvantagem desta técnica é que pausas no seu programa precisam ser
 feitas para que o Garbage Collector tenha tempo de análisar memórias que não
@@ -4306,7 +4316,7 @@ isso para <strong>toda</strong> memória da Heap.</p>
 <p class="admonition-title">Warning</p>
 <p>A técnica mais simples de reference counting também não é bom em lidar com
 <strong>reference cycles</strong>. Quando referências apontam entre sim, o que faz com que os
-contadores nunca cheguem a zero.\</p>
+contadores nunca cheguem a zero.  </p>
 </div>
 <h2 id="ownership-model">Ownership Model<a class="headerlink" href="#ownership-model" title="Permanent link">&para;</a></h2>
 <p>Diferente das maneiras anteriores onde o programador não precisa pensar sobre a
@@ -4324,10 +4334,10 @@ a compilação.</p>
 <div class="admonition info">
 <p class="admonition-title">Info</p>
 <p>A primeira regra parece ser apenas uma introdução de que existe o conceito de
-dono.\
-A segunda é para deixar claro que um valor não pode ter múltiplos donos.\
+dono.<br />
+A segunda é para deixar claro que um valor não pode ter múltiplos donos.<br />
 A terceira nos deixa claro quando o compilador irá adicionar a liberação de
-memória.\</p>
+memória.  </p>
 </div>
 <h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
 <ul>

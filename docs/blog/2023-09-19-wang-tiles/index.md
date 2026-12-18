@@ -24,7 +24,8 @@ A ideia é reutilizar os mesmos tiles quantas vezes quisermos para botar eles la
 
 ![Exemplo utilizando 5 tiles diferentes para criar 2 combinações de plano](./tiles_match.svg)  
 
-Importante notar que:
+Importante notar que:  
+
 - Tiles **não** podem se sobrepor.  
 - Tiles **não** podem ser rotacionados ou refletidos.  
 
@@ -97,6 +98,6 @@ Utilizando estes tiles com suas rotações/relexões, podemos criar em segundos 
 ## References
 
 - http://www.cr31.co.uk/stagecast/wang/intro.html
-    - Site is down 😭
+	- Site is down 😭
 - https://en.wikipedia.org/wiki/Wang_tile
 - https://www.youtube.com/watch?v=tQSL2scuqeU

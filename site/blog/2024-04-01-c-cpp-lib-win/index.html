@@ -4095,10 +4095,12 @@ Windows busca os arquivos <code>.dll</code> na mesma pasta do executável, por i
 </span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">    </span><span class="cp">#define LIB_API</span>
 </span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="cp">#endif</span>
 </span></code></pre></div>
-<p>Onde <code>LIB_API</code> é substituido por:
-- <code>__declspec(dllexport)</code> quando criando uma biblioteca dinânmica
-- <code>__declspec(dllimport)</code> quando importando uma biblioteca dinâmica
-- nada quando é uma biblioteca estática</p>
+<p>Onde <code>LIB_API</code> é substituido por:  </p>
+<ul>
+<li><code>__declspec(dllexport)</code> quando criando uma biblioteca dinânmica</li>
+<li><code>__declspec(dllimport)</code> quando importando uma biblioteca dinâmica</li>
+<li>nada quando é uma biblioteca estática</li>
+</ul>
 <p>Não entendo bem do assunto então não pretendo entrar no assunto, mas é a maneira do windows lidar com bibliotecas dinâmicas.  </p>
 <p>Biblitoecas geralmente requerem que você passe essa definição para que ela adicione o contexto certo ao código durante a criação do objeto (para fazer <a href="https://en.wikipedia.org/wiki/Name_mangling">name mangling</a> corretamente?).  </p>
 <hr />

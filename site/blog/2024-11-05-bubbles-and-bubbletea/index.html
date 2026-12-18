@@ -4035,10 +4035,12 @@
 <h1 id="bubbletea-and-bubbles">Bubbletea and Bubbles<a class="headerlink" href="#bubbletea-and-bubbles" title="Permanent link">&para;</a></h1>
 <h2 id="the-elm-architecture">The Elm Architecture<a class="headerlink" href="#the-elm-architecture" title="Permanent link">&para;</a></h2>
 <p><em>(MVU, Model-View-Update)</em>  </p>
-<p>A arquitetura se resume a 3 partes:
-- <strong>Model</strong>: Conjuntos de dados sobre o estado da aplicação
-- <strong>View</strong>: Converte os dados do model para algo visual
-- <strong>Update</strong>: Reage a atualizações para atualizar os dados do model</p>
+<p>A arquitetura se resume a 3 partes:  </p>
+<ul>
+<li><strong>Model</strong>: Conjuntos de dados sobre o estado da aplicação</li>
+<li><strong>View</strong>: Converte os dados do model para algo visual</li>
+<li><strong>Update</strong>: Reage a atualizações para atualizar os dados do model</li>
+</ul>
 <p>Seja qual for a sua aplicação (CLI, TUI, GUI, ...), ela é responsável por receber o que o usuário deve visualizar e por notificar atualizações vindas do usuário:  </p>
 <p><img alt="MVU" src="mvu.svg" />  </p>
 <h2 id="bubbletea">Bubbletea<a class="headerlink" href="#bubbletea" title="Permanent link">&para;</a></h2>
@@ -4078,8 +4080,8 @@
 </span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">    </span><span class="c1">// Write to screen.</span>
 </span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="p">}</span>
 </span></code></pre></div>
-<p>Podemos ver que é dividido em 4 partes:<br />
-- Uma <code>struct</code> responsável por representar o <strong>Model</strong> da arquitetura Elm
+<p>Podemos ver que é dividido em 4 partes:  </p>
+<p>-Uma <code>struct</code> responsável por representar o <strong>Model</strong> da arquitetura Elm
 - Um método <code>Init()</code> único da estrutura bubbletea
 - Um método <code>Update()</code> responsável por representar o <strong>Update</strong> da arquitetura Elm
 - Um método <code>View()</code> responsável por representar o <strong>View</strong> da arquitetura Elm</p>
@@ -4227,8 +4229,8 @@
 </span><span id="__span-6-45"><a id="__codelineno-6-45" name="__codelineno-6-45" href="#__codelineno-6-45"></a><span class="w">    </span><span class="p">}</span>
 </span><span id="__span-6-46"><a id="__codelineno-6-46" name="__codelineno-6-46" href="#__codelineno-6-46"></a><span class="p">}</span>
 </span></code></pre></div>
-<p>Note como basicamente reutilizamos tudo do spinner para fazer nosso model:<br />
-- Nossa <code>struct</code> é o spinner sozinho
+<p>Note como basicamente reutilizamos tudo do spinner para fazer nosso model:  </p>
+<p>-Nossa <code>struct</code> é o spinner sozinho
 - Nossa <code>View()</code> apenas chama a <code>View()</code> do spinner
 - Nosso <code>Update()</code> chama <code>Update()</code> do spinner e detecta se o atalho para sair foi pressionado</p>
 <p>Como podemos ver os componentes do Bubbles foram feitos para serem utilizados pelos seus models (e não pelo Bubbletea diretamente). Imagine o susto de alguém executando o spinner diretamente e ele nunca fechando pois ninguém processa <code>ctrl+c</code> para sair.  </p>

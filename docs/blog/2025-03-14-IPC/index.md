@@ -22,16 +22,16 @@ processos não precisa ser complicado.
 
 !!!note
 	Inclusive, é como eu implementei [Mondot](https://github.com/thiagola92/Mondot)
-	(GUI para MongoDB).\
+	(GUI para MongoDB).  
 
 Exemplo:
 
 - Processo 1
-  - Constantemente verifica se o arquivo possui conteúdo
-  - Se notar que possui, exibe o conteúdo na tela e esvazia o arquivo
+	- Constantemente verifica se o arquivo possui conteúdo
+	- Se notar que possui, exibe o conteúdo na tela e esvazia o arquivo
 - Processo 2
-  - Constantemente verifica se o arquivo está vazio
-  - Se notar que está vazio, escreve conteúdo no arquivo
+	- Constantemente verifica se o arquivo está vazio
+	- Se notar que está vazio, escreve conteúdo no arquivo
 
 ```C
 #include <stdio.h>
@@ -129,18 +129,17 @@ Linux temos:
 Utilizaremos `lockf` para aprimorar o exemplo utilizado para arquivos:
 
 - Processo 1
-  - Constantemente:
-    - Espera obter a trava para o arquivo
-    - Verifica se o arquivo possui conteúdo
-    - Libera a trava do arquivo **se ele não tiver**
-  - Se notar que possui, exibe o conteúdo na tela, esvazia o arquivo e **libera
-    a trava**
+	- Constantemente:
+		- Espera obter a trava para o arquivo
+		- Verifica se o arquivo possui conteúdo
+		- Libera a trava do arquivo **se ele não tiver**
+	- Se notar que possui, exibe o conteúdo na tela, esvazia o arquivo e **libera a trava**
 - Processo 2
-  - Constantemente:
-    - Espera obter a trava para o arquivo
-    - Verifica se o arquivo possui conteúdo
-    - Libera a trava do arquivo **se ele tiver**
-  - Se notar que está vazio, escreve conteúdo no arquivo e **libera a trava**
+	- Constantemente:
+		- Espera obter a trava para o arquivo
+		- Verifica se o arquivo possui conteúdo
+		- Libera a trava do arquivo **se ele tiver**
+	- Se notar que está vazio, escreve conteúdo no arquivo e **libera a trava**
 
 ```C
 #include <fcntl.h>
@@ -328,14 +327,14 @@ Por padrão alguns signals já possuem comportamentos pré-definidos. Por exempl
 
 !!!info
 	Quando executando um programa pelo terminal, se você apertar `Ctrl+C` o signal
-	enviado para o processo é o `SIGINT`.\
+	enviado para o processo é o `SIGINT`.  
 
 Fica a sua escolha se você deseja sobreescrever o comportamento de um signal
 (caso ele tenha um comportamento padrão).
 
 !!!warning
 	Existem dois signals que não podem ter o comportamento sobreescrito: `SIGKILL` e
-	`SIGSTOP`.\
+	`SIGSTOP`.  
 
 Quando um Signal é recebido pelo seu processo, o kernel pausa o fluxo normal do
 seu programa para executar a função que você definiu para aquele signal. Caso
@@ -349,7 +348,7 @@ não podemos acessar o espaço de memória de outro processo.
 
 !!!note
 	Porém se estivermos utilizando para comunicação entre threads, enviar o endereço
-	de um dado específico é bem útil.\
+	de um dado específico é bem útil.  
 
 Existem dois signals reservados para o uso da aplicação/usuário: `SIGUSR1` e
 `SIGUSR2`. Podemos utiliza-los para a comunicação de nossos processo.
@@ -357,12 +356,12 @@ Existem dois signals reservados para o uso da aplicação/usuário: `SIGUSR1` e
 Por exemplo, enviar um número entre processos:
 
 - Processo 1
-  - Exibe o PID no terminal
-  - Espera em loop pelo signal com o número
-  - Encerrar ao receber o número
+	- Exibe o PID no terminal
+	- Espera em loop pelo signal com o número
+	- Encerrar ao receber o número
 - Processo 2
-  - Lê o PID passado por argumento
-  - Envia o número para o processo desejado utilizadno o signal `SIGUSR1`
+	- Lê o PID passado por argumento
+	- Envia o número para o processo desejado utilizadno o signal `SIGUSR1`
 
 ```C
 #include <signal.h>
@@ -479,7 +478,7 @@ de erro, mas eu irei ignorar tratamentos de erros nesses exemplos.
 	entrega um file descriptor. Este file descriptor é como se fosse um ticket que
 	permite você pedir ao sistema operacional por interações com aquele arquivo ("Oi
 	sistema operacional, eu gostaria de escrever no arquivo relacionado a este
-	ticket").\
+	ticket").  
 
 Começamos com o mínimo de IPC quando utilizando `pipe()` com `fork()`:
 
@@ -585,13 +584,13 @@ Enquanto não tiver ninguém escrevendo no pipe, o comando `read()` irá ficar e
 loop esperando alguém começar a escrever.
 
 - Processo 1
-  - Tenta criar o named pipe com devidas permissões
-  - Abre o named pipe para escrita
-  - Escreve no arquivo a mensagem
+	- Tenta criar o named pipe com devidas permissões
+	- Abre o named pipe para escrita
+	- Escreve no arquivo a mensagem
 - Processo 2
-  - Tenta criar o named pipe com devidas permissões
-  - Abre o named pipe para leitura
-  - Le do arquivo a mensagem
+	- Tenta criar o named pipe com devidas permissões
+	- Abre o named pipe para leitura
+	- Le do arquivo a mensagem
 
 ```C
 #include <stdio.h>
@@ -693,7 +692,7 @@ para ele:
 	Mesmo que o receptor vá utilizar 0, por querer qualquer mensagem, você como
 	emissor deve botar um número positivo.
 	
-	A fila não permite que você bote mensagens com o primeiro campo zero...\
+	A fila não permite que você bote mensagens com o primeiro campo zero...  
 
 O **segundo campo** da estrutura pode ser qualquer tipo, pois no momento de
 inserção na fila você irá informar o tamanho dos dados seguintes ao `long`.
@@ -760,23 +759,22 @@ Para evitar isto, uma fila é identificada por uma chave (do tipo `long`) que é
 gerada apartir de duas informações:
 
 - `pathname` que é um caminho para um arquivo que identifica essa aplicação
-  - Normalmente o caminho esperado da aplicação:
-    `/home/thiagola92/.local/bin/application`
-  - O arquivo precisa existir, caso contrário irá falhar
+	- Normalmente o caminho esperado da aplicação: `/home/thiagola92/.local/bin/application`
+	- O arquivo precisa existir, caso contrário irá falhar
 - `proj_id` que é um inteiro (onde os 8 menores bits são utilizados)
-  - Normalmente pessoas botam uma letra qualquer: `'A'` ou `'b'`
+	- Normalmente pessoas botam uma letra qualquer: `'A'` ou `'b'`
 
 As chances de duas aplicações formarem a mesma chave é bem baixo.
 
 Vamos aos códigos
 
 - Processo 1
-  - Cria a message queue
-  - Escreve mensagem na fila
+	- Cria a message queue
+	- Escreve mensagem na fila
 - Processo 2
-  - Acessa a message queue
-  - Le mensagem da fila
-  - Destroi a fila
+	- Acessa a message queue
+	- Le mensagem da fila
+	- Destroi a fila
 
 ```C
 #include <stdio.h>

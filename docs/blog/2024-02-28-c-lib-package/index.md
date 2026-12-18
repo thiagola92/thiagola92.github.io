@@ -12,7 +12,8 @@ Meu sofrimento foi enquanto tentava usar a biblioteca [GTK](https://www.gtk.org/
 
 ## Installing
 Duas opções:  
-- Instalar o pacote pronto da minha distribuição
+
+-Instalar o pacote pronto da minha distribuição
 - Baixar e compilar o código fonte
 
 Como eu ainda tenho algum amor por mim mesmo, fui pela primeira opção:  
@@ -58,10 +59,11 @@ main.c:1:10: fatal error: 'gtk/gtk.h' file not found
 ```
 
 Existe duas maneiras de adicionar headers ao seu código:  
-- `#include "biblioteca.h"`
-    - Dentro do seu diretório atual, busque o arquivo `biblioteca.h`.
+
+-`#include "biblioteca.h"`
+	- Dentro do seu diretório atual, busque o arquivo `biblioteca.h`.
 - `#include <biblioteca.h>`
-    - Dentro dos diretório padrões, busque o arquivo `biblioteca.h`.
+	- Dentro dos diretório padrões, busque o arquivo `biblioteca.h`.
 
 !!!info
 	Ambos os tipos aceitam caminhos para o arquivo. Exemplo:  

@@ -104,10 +104,10 @@ I'm not here to blame anyone, just pointing the difficulties.
 Compared to other options for playing games:  
 
 - Playing the game alone in the room
-    - You don't have to say a word
+	- You don't have to say a word
 - Recording a video for Youtube
-    - People normally want to know what is on your mind
-    - I didn't reflect enough on this so I don't have another point... Sorry Youtubers
+	- People normally want to know what is on your mind
+	- I didn't reflect enough on this so I don't have another point... Sorry Youtubers
 
 ## Conclusion
 
@@ -123,11 +123,11 @@ I don't know how developers attack this... They invest less in long immersive mo
 ## TODO
 
 - Insym miss the tape (didn't notice that beds are clickable?)
-    - https://youtu.be/MWYhCkMFv6w?t=1450
-    - https://youtu.be/MWYhCkMFv6w?t=1567
-        - Chat sending message to him
-        - Them he says "Am I blind?"
-    - https://youtu.be/MWYhCkMFv6w?t=1855
-        - "You need to put images here, because my stupid brain don't understand"
+	- https://youtu.be/MWYhCkMFv6w?t=1450
+	- https://youtu.be/MWYhCkMFv6w?t=1567
+		- Chat sending message to him
+		- Them he says "Am I blind?"
+	- https://youtu.be/MWYhCkMFv6w?t=1855
+		- "You need to put images here, because my stupid brain don't understand"
 - Reaction videos pause, gamers normally don't pause
-    - But even reaction videos lose immersion on it
+	- But even reaction videos lose immersion on it

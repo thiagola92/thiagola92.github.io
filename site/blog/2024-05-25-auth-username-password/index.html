@@ -4170,13 +4170,21 @@ Igual a qualquer outro campo texto...  </p>
 Não se armazena senha...  </p>
 <p>Pode parecer estranho a primeira vista mas não precisamos armazenar a senha para conferir se alguém nos deus a senha correta.  </p>
 <p>Existem <strong>funções hash criptográficas</strong> que produzem saídas com propriedades que nos ajudam a conferir se a senha de um usuário está correta.  </p>
-<p>Propriedades que nos interessão nessas funções:
-- Dada uma entrada de bytes, sempre produz a mesma saída de bytes
-    - Nada de especial aqui, apenas está garantindo que não é afetado por outro fatores aleatórios (tempo, temperatura, etc)
-- Não existe função que reverte a operação
-    - Em outras palavras, tendo a saída de bytes da função você não consegue saber a entrada que foi dada para a função hash (sem ir chutando todas as possibilidades)
-- Qualquer mudança na entrada de bytes gera uma saída de bytes muito diferente
-    - A ideia é que as pessoas não devem saber que as entradas são parecidas a partir da saída</p>
+<p>Propriedades que nos interessão nessas funções:  </p>
+<ul>
+<li>Dada uma entrada de bytes, sempre produz a mesma saída de bytes<ul>
+<li>Nada de especial aqui, apenas está garantindo que não é afetado por outro fatores aleatórios (tempo, temperatura, etc)</li>
+</ul>
+</li>
+<li>Não existe função que reverte a operação<ul>
+<li>Em outras palavras, tendo a saída de bytes da função você não consegue saber a entrada que foi dada para a função hash (sem ir chutando todas as possibilidades)</li>
+</ul>
+</li>
+<li>Qualquer mudança na entrada de bytes gera uma saída de bytes muito diferente<ul>
+<li>A ideia é que as pessoas não devem saber que as entradas são parecidas a partir da saída</li>
+</ul>
+</li>
+</ul>
 <p>Diversas funções hash criptográficas existem, cada uma com o próprio algoritmo.<br />
 No nosso caso vamos utilizar o algoritmo sha256 para os exemplos!  </p>
 <div class="language-shell highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>&gt;&gt;&gt;<span class="w"> </span>sha256<span class="o">(</span>entrada<span class="o">)</span>

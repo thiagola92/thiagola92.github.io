@@ -13,17 +13,17 @@ Quando você quer escrever no arquivo, você pede ao sistema operacional para in
 É importante saber que o sistema operacional toma diversos cuidados para que desenvolvedores não acessem diretamente o hardware, ou seja, por baixo dos panos você está pedindo para o sistema operacional ler/escrever.  
 
 - C
-    - `fgets()`
-    - `fwrite()`
+	- `fgets()`
+	- `fwrite()`
 - Python
-    - `file.read()`
-    - `file.write()`
+	- `file.read()`
+	- `file.write()`
 - Rust
-    - `file.read_to_string()`
-    - `file.write_all()`
+	- `file.read_to_string()`
+	- `file.write_all()`
 - Go
-    - `os.ReadFile()`
-    - `os.WriteFile()`
+	- `os.ReadFile()`
+	- `os.WriteFile()`
 
 Veremos como garantir a segurança de um arquivo quando se tem múltiplos processos querendo altera-lo.  
 
@@ -178,23 +178,23 @@ Acontece que existe mais de uma maneira de aplicar locks no Linux.
 ![Uma pessoa bem surpresa](./very_surprise.svg)  
 
 - [flock](https://man7.org/linux/man-pages/man2/flock.2.html)
-  - **f**ile **lock**
-  - Origem do sistema operacional BSD
+	- **f**ile **lock**
+	- Origem do sistema operacional BSD
 - [lockf](https://man7.org/linux/man-pages/man3/lockf.3.html)
-  - **lock** **f**ile
-  - POSIX
-  - É uma versão simplificada do _fcntl "Advisory record locking"_
+	- **lock** **f**ile
+	- POSIX
+	- É uma versão simplificada do _fcntl "Advisory record locking"_
 - [fcntl "Advisory record locking"](https://man7.org/linux/man-pages/man2/fcntl.2.html)
-  - **f**ile **c**o**nt**ro**l**
-  - POSIX
-  - Uma função capaz de fazer diversas operações sobre file descriptors
-    - Uma delas é utilizar "Advisory record locking"
+	- **f**ile **c**o**nt**ro**l**
+	- POSIX
+	- Uma função capaz de fazer diversas operações sobre file descriptors
+		- Uma delas é utilizar "Advisory record locking"
 - [fcntl "Open file description locks (non-POSIX)"](https://man7.org/linux/man-pages/man2/fcntl.2.html)
-  - **f**ile **c**o**nt**ro**l**
-  - Linux specific
-    - Existem propostas para ser adicionado ao padrões POSIX
-  - Uma função capaz de fazer diversas operações sobre file descriptors
-    - Uma delas é utilizar "Open file description locks (non-POSIX)"
+	- **f**ile **c**o**nt**ro**l**
+	- Linux specific
+		- Existem propostas para ser adicionado ao padrões POSIX
+	- Uma função capaz de fazer diversas operações sobre file descriptors
+		- Uma delas é utilizar "Open file description locks (non-POSIX)"
 
 Se quiser saber mais sobre cada um, é bom ler o post no blog: https://gavv.net/articles/file-locks/  
 Incrivel como um blog de 8 anos atrás me ajudou mais do que pesquisas no Google.  
@@ -367,7 +367,7 @@ int main() {
 
 ## References
 - https://www.youtube.com/watch?v=ioJkA7Mw2-U
-    - O importante do video é o início que explica como chamadas ao sistema são feitas
+	- O importante do video é o início que explica como chamadas ao sistema são feitas
 - https://man7.org/linux/man-pages/man3/lockf.3.html
 - https://man7.org/linux/man-pages/man2/flock.2.html
 - https://man7.org/linux/man-pages/man2/fcntl.2.html

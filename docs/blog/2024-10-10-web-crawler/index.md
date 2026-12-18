@@ -11,10 +11,12 @@ Crawling é essêncial para scraping, pois você não tem como conseguir extrair
 Scraping não é essêncial para crawling, pois os dados do site podem ser irrelevantes para você.  
 
 Por exemplo:  
-- Google utiliza um crawler para navegar a internet e indexar páginas delas, porém não extrai as informações dos websites em si
+
+-Google utiliza um crawler para navegar a internet e indexar páginas delas, porém não extrai as informações dos websites em si
 - OpenAI utiliza scraper para pegar os videos do youtube e utilizar na inteligência artificial deles
 
-Se eu tivesse que separar crawlers em categorias, seria:
+Se eu tivesse que separar crawlers em categorias, seria:  
+
 - **Browser**: Utilizando um browser real para crawlear
 - **Raw**: Simulando um browser atráves de requisições pela internet
 
@@ -22,7 +24,8 @@ Hoje em dia simular um navegador é incrivelmente difícil então a maneira **ra
 
 ## Browser
 Existem 3 ferramentas famosas de automação de navegadores:  
-- [Selenium](https://www.selenium.dev/)
+
+-[Selenium](https://www.selenium.dev/)
 - [Puppeteer](https://pptr.dev/)
 - [Playwright](https://playwright.dev/)
 
@@ -121,20 +124,21 @@ Por isto é normal ver websites tentando identificar bots para bloquea-los e bot
 
 Acontece que muitas vezes isso envolve simular comportamentos de um usuário e simular um navegador, onde ambos não são tarefas fáceis.  
 
-Aqui uma lista **pequena** de coisas a se pensar:
+Aqui uma lista **pequena** de coisas a se pensar:  
+
 - Simular Navegador
-    - Construir Headers
-    - Analisar HTML
-    - Executar JavaScript
-    - Variar fingerprint
+	- Construir Headers
+	- Analisar HTML
+	- Executar JavaScript
+	- Variar fingerprint
 - Simular Usuário
-    - Resolver Captchas
-    - Movimento do mouse
-    - Velocidade digitando
+	- Resolver Captchas
+	- Movimento do mouse
+	- Velocidade digitando
 - Após ser bloqueado
-    - Alterar comportamento/tática
-        - Para não ser bloqueado novamente
-    - Utilizar Proxy
+	- Alterar comportamento/tática
+		- Para não ser bloqueado novamente
+	- Utilizar Proxy
 
 Uma da melhor maneira de saber como atacar é sabendo como os sites se protegem... O que é algo que eu tenho pouco conhecimento então vou terminar aqui 🤣.  
 

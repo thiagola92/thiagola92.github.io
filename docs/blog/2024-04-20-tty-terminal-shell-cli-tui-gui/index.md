@@ -33,7 +33,8 @@ Fim! Pode ir para a próxima sessão, ao menos que você queira saber o que diab
 Já notou que muitas coisas no computador possuem o nome de objetos que existem fora do computador?  
 
 Acontece que o nome é dado baseado nestes objetos para ajudar usuários a entenderem melhor o uso deles no computador! Por exemplo:  
-- file
+
+-file
 - folder
 - trash can
 - window  
@@ -64,21 +65,22 @@ https://www.youtube.com/watch?v=S81GyMKH7zw
 
 Por isto que o termo TTY era utilizado para referência aparelhos enviando/recebendo (input/output) mensagem do computador.  
 
-Algumas linguagens até incluem código para fazer essa verificação:
+Algumas linguagens até incluem código para fazer essa verificação:  
+
 - C
-    -   ```C
+	-   ```C
         #include <unistd.h>
 
         isatty(fildes);
         ```
 - Python
-    -   ```python
+	-   ```python
         import os
 
         os.isatty(fd)
         ```
 - NodeJS
-    -   ```javascript
+	-   ```javascript
         tty.isatty(fd)
         ```
 
@@ -126,25 +128,27 @@ Diferentemente de terminais, estes estão fortemente ligados a computador e não
 Um **programa** responsável por ficar em loop esperando **comandos** do usuário para serem executados.  
 
 Comandos podem ser:
-    - Programas
-        - `echo`
-        - `ls`
-        - `touch`
-        - `mkdir`
-        - Buscados em lugares pré definidos (`/bin`, `/usr/bin`, ...)
-            - Use `echo $PATH` para ver a lista de lugares a se olhar
-    - Comandos do próprio shell
-        - `type`
-        - `which`
-        - `help`
-        - `man`
-        - Estes existem dentro do shell e não precisam ser buscados.
-    - Shell functions
-    - Aliases
-        - Comandos definidos por nós, construido de outros comandos
+
+- Programas
+	- `echo`
+	- `ls`
+	- `touch`
+	- `mkdir`
+	- Buscados em lugares pré definidos (`/bin`, `/usr/bin`, ...)  
+		- Use `echo $PATH` para ver a lista de lugares a se olhar
+- Comandos do próprio shell
+	- `type`
+	- `which`
+	- `help`
+	- `man`
+		- Estes existem dentro do shell e não precisam ser buscados.
+- Shell functions
+- Aliases
+	- Comandos definidos por nós, construido de outros comandos
 
 Existem variações e alternativas de shell:  
-- [Bash](https://www.gnu.org/software/bash/)
+
+-[Bash](https://www.gnu.org/software/bash/)
 - [Zsh](https://www.zsh.org/)
 - [Fish](https://fishshell.com/)
 
@@ -157,12 +161,13 @@ Existem variações e alternativas de shell:
 É uma interface, ou seja, maneira do programa dar mais controle ao usuário sobre o programa.  
 
 Está interface se basea no usuário passar flags e mais informações em conjunto ao comando, dessa maneira mudando o comportamento do commando. Por exemplo, o programa `ls` disponibiliza diversas flags para alterar o comportamento:  
-- `ls`
-    - Lista tudo no diretório atual mas ignora os começando com `.`
+
+-`ls`
+	- Lista tudo no diretório atual mas ignora os começando com `.`
 - `ls -a`
-    - Lista tudo no diretório atual e **não** ignora os começando com `.`
+	- Lista tudo no diretório atual e **não** ignora os começando com `.`
 - `ls -l`
-    - Lista tudo no diretório atual mas com mais detalhes
+	- Lista tudo no diretório atual mas com mais detalhes
 
 Fique bem claro que é o programa te dando opções de como interagir com ele, não o shell ou terminal, então resta ao programa implementar comportamentos para certas flags.  
 

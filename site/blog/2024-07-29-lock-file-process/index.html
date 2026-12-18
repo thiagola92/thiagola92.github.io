@@ -4228,21 +4228,27 @@ Quando executei este código para 10000 iterações, o valor final do arquivo fo
 <p>Acontece que existe mais de uma maneira de aplicar locks no Linux.  </p>
 <p><img alt="Uma pessoa bem surpresa" src="./very_surprise.svg" />  </p>
 <ul>
-<li><a href="https://man7.org/linux/man-pages/man2/flock.2.html">flock</a></li>
+<li><a href="https://man7.org/linux/man-pages/man2/flock.2.html">flock</a><ul>
 <li><strong>f</strong>ile <strong>lock</strong></li>
 <li>Origem do sistema operacional BSD</li>
-<li><a href="https://man7.org/linux/man-pages/man3/lockf.3.html">lockf</a></li>
+</ul>
+</li>
+<li><a href="https://man7.org/linux/man-pages/man3/lockf.3.html">lockf</a><ul>
 <li><strong>lock</strong> <strong>f</strong>ile</li>
 <li>POSIX</li>
 <li>É uma versão simplificada do <em>fcntl "Advisory record locking"</em></li>
-<li><a href="https://man7.org/linux/man-pages/man2/fcntl.2.html">fcntl "Advisory record locking"</a></li>
+</ul>
+</li>
+<li><a href="https://man7.org/linux/man-pages/man2/fcntl.2.html">fcntl "Advisory record locking"</a><ul>
 <li><strong>f</strong>ile <strong>c</strong>o<strong>nt</strong>ro<strong>l</strong></li>
 <li>POSIX</li>
 <li>Uma função capaz de fazer diversas operações sobre file descriptors<ul>
 <li>Uma delas é utilizar "Advisory record locking"</li>
 </ul>
 </li>
-<li><a href="https://man7.org/linux/man-pages/man2/fcntl.2.html">fcntl "Open file description locks (non-POSIX)"</a></li>
+</ul>
+</li>
+<li><a href="https://man7.org/linux/man-pages/man2/fcntl.2.html">fcntl "Open file description locks (non-POSIX)"</a><ul>
 <li><strong>f</strong>ile <strong>c</strong>o<strong>nt</strong>ro<strong>l</strong></li>
 <li>Linux specific<ul>
 <li>Existem propostas para ser adicionado ao padrões POSIX</li>
@@ -4250,6 +4256,8 @@ Quando executei este código para 10000 iterações, o valor final do arquivo fo
 </li>
 <li>Uma função capaz de fazer diversas operações sobre file descriptors<ul>
 <li>Uma delas é utilizar "Open file description locks (non-POSIX)"</li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>

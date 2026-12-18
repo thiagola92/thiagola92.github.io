@@ -17,7 +17,7 @@ memória RAM para utilizarmos durante a execução do nosso programa.
 
 !!!note
 	Não confundir com dispositivos de armazenamentos como HDD e SSD, onde nossa
-	interação com eles customa ser por escrita e leitura de arquivos.\
+	interação com eles customa ser por escrita e leitura de arquivos.  
 
 ## Static Allocation
 
@@ -59,10 +59,10 @@ código da função `run()`.
 A memória alocada é separada em dois segmentos:
 
 - Data Segment
-  - Variáveis estáticas
+	- Variáveis estáticas
 - Text Segment
-  - Literais
-  - Código de funções
+	- Literais
+	- Código de funções
 
 Data segments funcionam como espaço de memória normal, onde podem ter seus
 valores atualizado/modificados.
@@ -93,7 +93,7 @@ memória para aquela execução da função!
 	poderia trazer resultados diferentes.
 	
 	Imagine que seu código possue uma função recursiva, agora você corre o risco das
-	chamadas a ela mesma alterarem uma variável que era essencial dela.\
+	chamadas a ela mesma alterarem uma variável que era essencial dela.  
 
 ## Stack Allocation
 
@@ -132,7 +132,7 @@ int run(int a, int b) {
 Quando uma função é chamada, o programa insere na Stack variáveis daquela
 função.
 
-No caso da `func1()`: `a`, `b`.\
+No caso da `func1()`: `a`, `b`.  
 No caso da `func2()`: `a`, `b`, `x`, `y`.
 
 Ao sair da função, o programa remove esses valores da Stack.
@@ -263,11 +263,11 @@ conseguir detectar que a memória não está mais sendo usada e libera-la.
 	Pode não ser tão claro notar estes pedidos de alocação:
 	
 	- Python
-	  - `example = []`
+		- `example = []`
 	- GDScript
-	  - `var example = []`
+		- `var example = []`
 	- Java
-	  - `Obj example = new ArrayList<Obj>();`
+		- `Obj example = new ArrayList<Obj>();`
 
 É possível implementar um Garbage Collector em linguagens que não possuem um
 embutido, porém por não ser embutido, bibliotecas de terceiros podem acabar por
@@ -275,8 +275,8 @@ não utiliza-lo e vazamento de memória pode acontecer de qualquer maneira.
 
 !!!note
 	Por exemplo, para a linguagem de programação C podemos encontrar este pequeno
-	projeto:\
-	https://github.com/orangeduck/tgc\
+	projeto:  
+	https://github.com/orangeduck/tgc  
 
 A grande desvantagem desta técnica é que pausas no seu programa precisam ser
 feitas para que o Garbage Collector tenha tempo de análisar memórias que não
@@ -344,7 +344,7 @@ isso para **toda** memória da Heap.
 !!!warning
 	A técnica mais simples de reference counting também não é bom em lidar com
 	**reference cycles**. Quando referências apontam entre sim, o que faz com que os
-	contadores nunca cheguem a zero.\
+	contadores nunca cheguem a zero.  
 
 ## Ownership Model
 
@@ -364,10 +364,10 @@ A documentação da linguagem Rust deixa claro as regras:
 
 !!!info
 	A primeira regra parece ser apenas uma introdução de que existe o conceito de
-	dono.\
-	A segunda é para deixar claro que um valor não pode ter múltiplos donos.\
+	dono.  
+	A segunda é para deixar claro que um valor não pode ter múltiplos donos.  
 	A terceira nos deixa claro quando o compilador irá adicionar a liberação de
-	memória.\
+	memória.  
 
 ## References
 

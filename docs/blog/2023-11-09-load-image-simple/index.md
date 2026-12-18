@@ -56,13 +56,13 @@ Está função **não** mantém cache, cada imagem gerada por ela irá ocupar ma
 ## References
 
 - [Sprite2D](https://docs.godotengine.org/en/stable/classes/class_sprite2d.html)
-    - [Godot code](https://github.com/godotengine/godot/blob/master/scene/2d/sprite_2d.h)
+	- [Godot code](https://github.com/godotengine/godot/blob/master/scene/2d/sprite_2d.h)
 - [ImageTexture](https://docs.godotengine.org/en/stable/classes/class_imagetexture.html)
-    - [Godot code](https://github.com/godotengine/godot/blob/master/scene/resources/image_texture.h)
+	- [Godot code](https://github.com/godotengine/godot/blob/master/scene/resources/image_texture.h)
 - [Texture2D](https://docs.godotengine.org/en/stable/classes/class_texture2d.html)
-    - [Godot code](https://github.com/godotengine/godot/blob/master/scene/resources/texture.h)
+	- [Godot code](https://github.com/godotengine/godot/blob/master/scene/resources/texture.h)
 - [Texture](https://docs.godotengine.org/en/stable/classes/class_texture.html)
-    - [Godot code](https://github.com/godotengine/godot/blob/master/scene/resources/texture.h)
+	- [Godot code](https://github.com/godotengine/godot/blob/master/scene/resources/texture.h)
 - [Image](https://docs.godotengine.org/en/stable/classes/class_image.html)
-    - [Godot code](https://github.com/godotengine/godot/blob/master/core/io/image.h)
+	- [Godot code](https://github.com/godotengine/godot/blob/master/core/io/image.h)
 - [ImageLoader Godot code](https://github.com/godotengine/godot/blob/master/core/io/image_loader.h)

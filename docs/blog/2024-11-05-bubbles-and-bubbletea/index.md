@@ -8,7 +8,8 @@ tags: [bubbles, bubbletea, go, golang]
 ## The Elm Architecture
 *(MVU, Model-View-Update)*  
 
-A arquitetura se resume a 3 partes:
+A arquitetura se resume a 3 partes:  
+
 - **Model**: Conjuntos de dados sobre o estado da aplicação
 - **View**: Converte os dados do model para algo visual
 - **Update**: Reage a atualizações para atualizar os dados do model
@@ -63,7 +64,8 @@ func (m MyStruct) View() string {
 ```
 
 Podemos ver que é dividido em 4 partes:  
-- Uma `struct` responsável por representar o **Model** da arquitetura Elm
+
+-Uma `struct` responsável por representar o **Model** da arquitetura Elm
 - Um método `Init()` único da estrutura bubbletea
 - Um método `Update()` responsável por representar o **Update** da arquitetura Elm
 - Um método `View()` responsável por representar o **View** da arquitetura Elm
@@ -228,7 +230,8 @@ func main() {
 ```
 
 Note como basicamente reutilizamos tudo do spinner para fazer nosso model:  
-- Nossa `struct` é o spinner sozinho
+
+-Nossa `struct` é o spinner sozinho
 - Nossa `View()` apenas chama a `View()` do spinner
 - Nosso `Update()` chama `Update()` do spinner e detecta se o atalho para sair foi pressionado
 

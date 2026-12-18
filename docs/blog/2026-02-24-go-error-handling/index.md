@@ -50,7 +50,8 @@ func doYYY() error {
 
 Por questão de simplicidade, neste exemplo estou apenas repassando o erro.  
 
-Dito isto, fica para cada um decidir o que vai fazer quando encontrar um erro. Por exemplo:
+Dito isto, fica para cada um decidir o que vai fazer quando encontrar um erro. Por exemplo:  
+
 - Escrever no log
 - Adicionar mais informações ao erro
 - Omitir detalhes do erro

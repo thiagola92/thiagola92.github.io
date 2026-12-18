@@ -4292,8 +4292,8 @@
 <p><em>O segundo <code>fsync</code> atualiza o metadata do diretório (os arquivos que ele possue).</em>  </p>
 <h2 id="solution-2">Solution 2<a class="headerlink" href="#solution-2" title="Permanent link">&para;</a></h2>
 <p>Para garantir a atomicidade dessa alteração em conjunto, podemos criar um journal que irá armazenar todos os arquivos que precisam ser substituidos e seus estados.  </p>
-<p>Iremos definir 3 estados para nossos arquivos temporários:<br />
-- WRITE
+<p>Iremos definir 3 estados para nossos arquivos temporários:  </p>
+<p>-WRITE
     - Processo pode estar copiando o arquivo original
     - Processo pode estar alterando o arquivo temporário
 - REPLACE

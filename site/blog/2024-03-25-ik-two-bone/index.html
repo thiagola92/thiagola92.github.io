@@ -4078,16 +4078,16 @@ Curva o braço de forma que sua mão acabe na posição desejada.  </p>
 <p>Primeira coisa a se fazer é descobrir se está fora ou dentro do alcance 🤣.<br />
 Em outras palavras, a base do braço até o ponto desejado é maior ou menor que o braço todo?  </p>
 <p><img alt="Braço estendido com vetor para um ponto fora do alcance" src="./arm_extended_vec.svg" />  </p>
-<p>Podemos descobrir a distância entre dois pontos se calcularmos o vetor entre eles e depois usarmos a clássica formúla para distância. Resumidamente:<br />
-- <code>P2-P1</code>
+<p>Podemos descobrir a distância entre dois pontos se calcularmos o vetor entre eles e depois usarmos a clássica formúla para distância. Resumidamente:  </p>
+<p>-<code>P2-P1</code>
 - <code>√(x²+y²)</code></p>
-<p>Sabendo disso podemos calcular as seguintes distâncias:<br />
-- <code>A</code> -&gt; <code>T</code>
-  - Distância até posição desejada
+<p>Sabendo disso podemos calcular as seguintes distâncias:  </p>
+<p>-<code>A</code> -&gt; <code>T</code>
+    - Distância até posição desejada
 - <code>A</code> -&gt; <code>B</code>
-  - Tamanho do osso 1
+    - Tamanho do osso 1
 - <code>B</code> -&gt; <code>C</code>
-  - Tamanho do osso 2</p>
+    - Tamanho do osso 2</p>
 <p>Agora podemos verificar justamente se está dentro ou fora do alcance!  </p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Distância até posição desejada &gt; (Tamanho do osso 1 + Tamanho do osso 2)
 </span></code></pre></div>

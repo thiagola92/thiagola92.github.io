@@ -4506,8 +4506,8 @@
 </span></code></pre></div>
 <p>Já estamos dividindo em funções menores pois os passos seguintes irão adicionar mais funcionalidades nestas funções gerais.  </p>
 <h3 id="drag-window-v1">Drag Window (v1)<a class="headerlink" href="#drag-window-v1" title="Permanent link">&para;</a></h3>
-<p>A princípio, arrastar a janela pode ser resumido em saber duas coisas:<br />
-- Saber se o click do mouse está sendo pressionado
+<p>A princípio, arrastar a janela pode ser resumido em saber duas coisas:  </p>
+<p>-Saber se o click do mouse está sendo pressionado
 - Onde que o click estava quando começou</p>
 <div class="language-gdscript highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="o">//</span><span class="w"> </span><span class="n">highlight</span><span class="o">-</span><span class="n">start</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">var</span><span class="w"> </span><span class="n">_title_bar_dragging</span><span class="p">:</span><span class="w"> </span><span class="nb nb-Type">bool</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="bp">false</span>
@@ -5109,9 +5109,11 @@
 <p>Não é todo sistema operacional que utiliza icones na title bar.</p>
 </div>
 <h2 id="5-drag-and-drop-dnd">5 - Drag and Drop (DND)<a class="headerlink" href="#5-drag-and-drop-dnd" title="Permanent link">&para;</a></h2>
-<p>Podemos dividir em dois tipos:
-- Drag from Godot
-- Drag from Operating System</p>
+<p>Podemos dividir em dois tipos:  </p>
+<ul>
+<li>Drag from Godot</li>
+<li>Drag from Operating System</li>
+</ul>
 <p>Entenda que não é possível simplesmente arrastar um item de uma aplicação para outra e esperar que a receptora entenda aquele tipo de dado.  </p>
 <p>Por exemplo, imagine que nós puxemos a aba do terminal do VSCode para o Godot.  </p>
 <p><img alt="VSCode terminal" src="vscode_terminal.png" />  </p>
@@ -5228,8 +5230,8 @@
 </span></code></pre></div>
 <p>Este código pode ser adicionado a qualquer Control para que ele trate drops nele.  </p>
 <h3 id="dnd-os-godot-web">DND: OS -&gt; Godot Web<a class="headerlink" href="#dnd-os-godot-web" title="Permanent link">&para;</a></h3>
-<p>Existem dois comportamentos dos navegadores que tornam esse processo um pouco diferente do acima:<br />
-- A posição global do mouse <strong>não</strong> é atualizada enquanto o usuário estiver arrastando arquivo(s)
+<p>Existem dois comportamentos dos navegadores que tornam esse processo um pouco diferente do acima:  </p>
+<p>-A posição global do mouse <strong>não</strong> é atualizada enquanto o usuário estiver arrastando arquivo(s)
 - O navegador cria cópias temporárias dos arquivos arrastados e ele podem ser <strong>deletados</strong> na frame seguinte</p>
 <p>Uma maneira de resolver o primeiro problema é esperar atualização de movimento do mouse antes de tratar qualquer lógica do drop.  </p>
 <div class="language-gdscript highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">func</span><span class="w"> </span><span class="n">_ready</span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="nb nb-Type">void</span><span class="p">:</span>
@@ -5307,8 +5309,8 @@
 <p>Quando uma nova ação é adicionada, todas ações que estavam na frente são deletadas.  </p>
 <p><img alt="UndoRedo new action timeline" src="undo_redo_new_action.svg" />  </p>
 <p>Existem casos que a ação envolve liberar (<code>queue_free()</code>) um <code>Node</code>. Isto criaria um grande problema, pois desfazer está operação seria recriar um node idêntico ao deletado. Imagina o trabalho que daria "settar" todas as propriedades que aquele node tinha... Não quero nem começar a pensar.  </p>
-<p>Acontece que <code>UndoRedo</code> já providência uma solução simples para isto: 
-- <a href="https://docs.godotengine.org/en/stable/classes/class_undoredo.html#class-undoredo-method-add-do-reference"><code>add_do_reference()</code></a>
+<p>Acontece que <code>UndoRedo</code> já providência uma solução simples para isto:  </p>
+<p>-<a href="https://docs.godotengine.org/en/stable/classes/class_undoredo.html#class-undoredo-method-add-do-reference"><code>add_do_reference()</code></a>
 - <a href="https://docs.godotengine.org/en/stable/classes/class_undoredo.html#class-undoredo-method-add-undo-reference"><code>add_undo_reference()</code></a>  </p>
 <p>Em vez de liberar o objeto, você entrega ele ao <code>UndoRedo</code> que ficará encarregado de libera-lo dependendo se ele ainda será necessário ou não para o <code>UndoRedo</code>.  </p>
 <p>Vamos supor que as ações seis e sete do exemplo anterior tivessemos chamado <code>add_do_reference()</code> (normalmente utilizado quando sua ação cria nodes).  </p>
