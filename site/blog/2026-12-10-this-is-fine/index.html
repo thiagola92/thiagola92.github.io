@@ -592,10 +592,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#open-source-fall" class="md-nav__link">
+  <a href="#open-source" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Open Source Fall
+        Open Source
       </span>
     </span>
   </a>
@@ -3908,10 +3908,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#open-source-fall" class="md-nav__link">
+  <a href="#open-source" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Open Source Fall
+        Open Source
       </span>
     </span>
   </a>
@@ -4172,9 +4172,12 @@
 <p>O estilo deste post vai ser um pouco diferente, eu vou jogar diversos problemas da sociedade atual e eu gostaria que você refletisse como você solucionaria.  </p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>Não existe resposta certa... A brincadeira é cada um tentar imaginar como solucionaria o problema.<br />
-É um exercício mental.  </p>
+<p>Não existe resposta certa... Ao menos que você seja advogado, neste caso você provavelmente sabe o que é certo e errado no seu país.</p>
+<p>Enfim, A brincadeira é cada um tentar imaginar como solucionaria o problema, pense nisto como um exercício mental.  </p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
 <p>Eu vou esconder minha resposta para não influenciar sua resposta (clique na pergunta para ver ela).  </p>
+</div>
 </div>
 <h2 id="privacidade">Privacidade<a class="headerlink" href="#privacidade" title="Permanent link">&para;</a></h2>
 <p>Hoje em dia todo mundo tem uma câmera e a qualquer momento podem sacar o celular e começar a gravar.  </p>
@@ -4228,13 +4231,41 @@ Em programação nós temos ferramentas que nos dizem exatamente o que mudou no 
 <p>Empresas nascem e empresas morrem. Mas a novidade é empresas pegarem os dados das que morreram para utilizar dentro de si (por exemplo, para treinar IA).  </p>
 <details class="question">
 <summary>O que deve acontecer com os seus dados de uma empresa depois que ela morre?</summary>
-<p>Na minha opnião, deveriam ser destruidos mas isso não impediria das empresas comprarem as que estão morrendo só pelos dados de qualquer maneira.  </p>
+<p>Na minha opnião, deveriam ser destruidos.<br />
+Isto forçaria as empresas a comprarem as outras antes que elas morressem se quisessem os dados dela.  </p>
 </details>
-<h2 id="open-source-fall">Open Source Fall<a class="headerlink" href="#open-source-fall" title="Permanent link">&para;</a></h2>
-<ul>
-<li>hotlinks, scrapers, IA, etc</li>
-<li>auditoria nos dados de aprendizagem</li>
-</ul>
+<h2 id="open-source">Open Source<a class="headerlink" href="#open-source" title="Permanent link">&para;</a></h2>
+<p>Com o avanço da internet, mais e mais pessoas decidiram compartilhar seus códigos com os outros.  </p>
+<p>Estes códigos podem vir com diversas licenças.  </p>
+<details class="question">
+<summary>Licenças inclusas em código jogados na internet são coisas sérias ou são besteiras?</summary>
+<p>Ao meu ponto de vista deveriam ser tratadas como coisas sérias.<br />
+Só porque o código está a vista, não quer dizer que você pode pegar e fazer o que quiser com ele.  </p>
+<p>Na vida real se tiver um papel escrito "não tire foto" em um item do museu, então você não deveria tirar foto.  </p>
+</details>
+<p>Com o avanaço da IA, mais e mais pessoas decidiram coletar estes códigos para treinar seus modelos.  </p>
+<details class="question">
+<summary>Coletar estes dados quer dizer que você concordar com a licensa que está neles?</summary>
+<p>Sim. Ignorar a licença não deveria te dar o direito de utilizar o código como quiser.</p>
+<p>Observação: Coletar/Leitura/Parsing são tudo equivalentes para mim, qualquer análise sobre o código que não seja para a pura visualização de um usuário, conta como "coletar".  </p>
+</details>
+<p>Em um ataque DDoS, muitas requisições são enviadas a um server até que ele saia do ar ou não consiga atender outros clientes.  </p>
+<details class="question">
+<summary>Web scrapping em alta demanda, deveria ser púnido como um ataque DDoS?</summary>
+<p>Sim, embora a intenção do web scrapping seja coletar dados e não de derrubar o servidor, ainda pode causar grandes danos ao servidor e pessoas deveriam ser responsabilizar por isto.  </p>
+<p>Lembrete: Cada requisição custa dinheiro para o servidor (cada página, cada imagem, cada hotlink, ...).  </p>
+</details>
+<details class="question">
+<summary>Qual a linha entre que torna web scrappinge um ataque?</summary>
+<p>Não sei... Eu gosto da habilidade de fazer um scrapper quando necessário para obter alguma informação. Mas eu sei que se uma linha não for desenhada, pessoas vão abusar.  </p>
+<p>É importante entender que eu não estou discutindo como descobrir se um acesso foi um crawler ou não, pois sei que é algo difícil de saber. Mas apenas quero definir certo e errado pois caso algum dia uma investigação a uma empresa ocorra, nós teriamos mais uma coisa para adicionar a lista 😁.  </p>
+</details>
+<p>Auditar uma empresa é algo que da trabalho e que pode raramente ocorrer em caso de empresas privadas, porém sabemos que empresas precisam ter uma organização mínima com certos dados se não tomam multas.  </p>
+<details class="question">
+<summary>Os dados de aprendizagem devem ser inclusos nos dados auditáveis?</summary>
+<p>Sim, armazenar o modelo gerado também.  </p>
+<p>Uma coisa muito importante é conseguir provar que aqueles dados foram utilizados para gerar aquele determinado modelo. Se importante de reproduzir uma resposta de um modelo de IA. Não importa se isso gera o trabalho de armazenar diversas variáveis ou valores random usados.  </p>
+</details>
 <h2 id="workers-right">Workers Right<a class="headerlink" href="#workers-right" title="Permanent link">&para;</a></h2>
 <ul>
 <li>uber &amp; ifood problem em contratação</li>
@@ -4254,6 +4285,8 @@ Em programação nós temos ferramentas que nos dizem exatamente o que mudou no 
 <li>copyright precisa ser atualizado para não desmotivar as pessoas a inovarem (se é legal copiar por que fazer software local?)</li>
 <li>reverse engineer and competitive games (valorant anticheat)</li>
 <li>Existe uma industria de bloquear propaganda, isso parece apenas mostrar o quão propagandas estão saindo do controle</li>
+<li>Falta de concorrência, pois a melhor tática é coletar dados dos outros e tentar fazer algo com isto (justamente pq custa muito para uma concorrência nascer)</li>
+<li>Barreira de entrada em computação aumentou para ser "quem tiver verba maior" (não existe mais o sonho de estudar e conseguir emprego bom se IA continuar sendo uma dependência grande)</li>
 </ul>
 <h2 id="responsability">Responsability<a class="headerlink" href="#responsability" title="Permanent link">&para;</a></h2>
 <ul>

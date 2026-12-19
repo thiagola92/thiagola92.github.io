@@ -5,10 +5,12 @@
 O estilo deste post vai ser um pouco diferente, eu vou jogar diversos problemas da sociedade atual e eu gostaria que você refletisse como você solucionaria.  
 
 !!!tip
-	Não existe resposta certa... A brincadeira é cada um tentar imaginar como solucionaria o problema.  
-	É um exercício mental.  
-	
-	Eu vou esconder minha resposta para não influenciar sua resposta (clique na pergunta para ver ela).  
+	Não existe resposta certa... Ao menos que você seja advogado, neste caso você provavelmente sabe o que é certo e errado no seu país.
+
+	Enfim, A brincadeira é cada um tentar imaginar como solucionaria o problema, pense nisto como um exercício mental.  
+
+	!!!note
+		Eu vou esconder minha resposta para não influenciar sua resposta (clique na pergunta para ver ela).  
 
 ## Privacidade
 Hoje em dia todo mundo tem uma câmera e a qualquer momento podem sacar o celular e começar a gravar.  
@@ -67,11 +69,45 @@ Mais e mais objetos incluem interação por voz (Alexa da amazon, smart TVs, ...
 Empresas nascem e empresas morrem. Mas a novidade é empresas pegarem os dados das que morreram para utilizar dentro de si (por exemplo, para treinar IA).  
 
 ???question "O que deve acontecer com os seus dados de uma empresa depois que ela morre?"
-	Na minha opnião, deveriam ser destruidos mas isso não impediria das empresas comprarem as que estão morrendo só pelos dados de qualquer maneira.  
+	Na minha opnião, deveriam ser destruidos.  
+	Isto forçaria as empresas a comprarem as outras antes que elas morressem se quisessem os dados dela.  
 
-## Open Source Fall
-- hotlinks, scrapers, IA, etc
-- auditoria nos dados de aprendizagem
+## Open Source
+Com o avanço da internet, mais e mais pessoas decidiram compartilhar seus códigos com os outros.  
+
+Estes códigos podem vir com diversas licenças.  
+
+???question "Licenças inclusas em código jogados na internet são coisas sérias ou são besteiras?"
+	Ao meu ponto de vista deveriam ser tratadas como coisas sérias.  
+	Só porque o código está a vista, não quer dizer que você pode pegar e fazer o que quiser com ele.  
+	
+	Na vida real se tiver um papel escrito "não tire foto" em um item do museu, então você não deveria tirar foto.  
+
+Com o avanaço da IA, mais e mais pessoas decidiram coletar estes códigos para treinar seus modelos.  
+
+???question "Coletar estes dados quer dizer que você concordar com a licensa que está neles?"
+	Sim. Ignorar a licença não deveria te dar o direito de utilizar o código como quiser.
+
+	Observação: Coletar/Leitura/Parsing são tudo equivalentes para mim, qualquer análise sobre o código que não seja para a pura visualização de um usuário, conta como "coletar".  
+
+Em um ataque DDoS, muitas requisições são enviadas a um server até que ele saia do ar ou não consiga atender outros clientes.  
+
+???question "Web scrapping em alta demanda, deveria ser púnido como um ataque DDoS?"
+	Sim, embora a intenção do web scrapping seja coletar dados e não de derrubar o servidor, ainda pode causar grandes danos ao servidor e pessoas deveriam ser responsabilizar por isto.  
+
+	Lembrete: Cada requisição custa dinheiro para o servidor (cada página, cada imagem, cada hotlink, ...).  
+
+???question "Qual a linha entre que torna web scrappinge um ataque?"
+	Não sei... Eu gosto da habilidade de fazer um scrapper quando necessário para obter alguma informação. Mas eu sei que se uma linha não for desenhada, pessoas vão abusar.  
+
+	É importante entender que eu não estou discutindo como descobrir se um acesso foi um crawler ou não, pois sei que é algo difícil de saber. Mas apenas quero definir certo e errado pois caso algum dia uma investigação a uma empresa ocorra, nós teriamos mais uma coisa para adicionar a lista 😁.  
+
+Auditar uma empresa é algo que da trabalho e que pode raramente ocorrer em caso de empresas privadas, porém sabemos que empresas precisam ter uma organização mínima com certos dados se não tomam multas.  
+
+???question "Os dados de aprendizagem devem ser inclusos nos dados auditáveis?"
+	Sim, armazenar o modelo gerado também.  
+
+	Uma coisa muito importante é conseguir provar que aqueles dados foram utilizados para gerar aquele determinado modelo. Se importante de reproduzir uma resposta de um modelo de IA. Não importa se isso gera o trabalho de armazenar diversas variáveis ou valores random usados.  
 
 ## Workers Right
 - uber & ifood problem em contratação
@@ -88,6 +124,8 @@ Empresas nascem e empresas morrem. Mas a novidade é empresas pegarem os dados d
 - copyright precisa ser atualizado para não desmotivar as pessoas a inovarem (se é legal copiar por que fazer software local?)
 - reverse engineer and competitive games (valorant anticheat)
 - Existe uma industria de bloquear propaganda, isso parece apenas mostrar o quão propagandas estão saindo do controle
+- Falta de concorrência, pois a melhor tática é coletar dados dos outros e tentar fazer algo com isto (justamente pq custa muito para uma concorrência nascer)
+- Barreira de entrada em computação aumentou para ser "quem tiver verba maior" (não existe mais o sonho de estudar e conseguir emprego bom se IA continuar sendo uma dependência grande)
 
 ## Responsability
 - Service vs Tool (big techs don't take responsibility for generating wrong content because call it a tool and make user responsible)
