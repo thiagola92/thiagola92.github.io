@@ -110,7 +110,12 @@ Auditar uma empresa é algo que da trabalho e que pode raramente ocorrer em caso
 	Uma coisa muito importante é conseguir provar que aqueles dados foram utilizados para gerar aquele determinado modelo. Se importante de reproduzir uma resposta de um modelo de IA. Não importa se isso gera o trabalho de armazenar diversas variáveis ou valores random usados.  
 
 ## Workers Right
-- uber & ifood problem em contratação
+Motoristas de Uber e entregadores de Ifood são considerados profissionais autônomos e por isto não ganham muitos direitos como os trabalhadores CLT.  
+
+???question "Trabalhar 8 horas por dia para uma empresa deveria te dar direitos equivalentes ao de CLT?"
+	Sim? É um assunto complexo e é difícil de categorizar este tipo de trabalhador.  
+
+	Mas uma coisa que todo mundo deve ser é que esse modelo é usadoo por empresas para diminuir o custo com mão de obra. Parece uma tática justamente para evitar dar muitos direitos aos funcionários e evitar responsabilidade das ações dos funcionários.  
 
 ## Blind Trust
 - If your million idea can be made using other person AI, they will do theirselfs

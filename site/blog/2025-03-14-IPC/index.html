@@ -888,10 +888,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#socket" class="md-nav__link">
+  <a href="#unix-socket" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Socket
+        Unix Socket
       </span>
     </span>
   </a>
@@ -3959,10 +3959,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#socket" class="md-nav__link">
+  <a href="#unix-socket" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Socket
+        Unix Socket
       </span>
     </span>
   </a>
@@ -5111,7 +5111,10 @@ destruida quando o seu processo encerra.</p>
 <p>Por que informar que você não está mais utilizado aquele espaço de memória compartilhado?  </p>
 </blockquote>
 <p>Acontece que você não pode destruir enquanto alguém tiver usando... Dito isto, o sistema operacional irá chamar sozinho se seu processo encerrar. Então só é um problema se seu processo executar 24h sem parar e não estiver mais utilizando.  </p>
-<h3 id="socket">Socket<a class="headerlink" href="#socket" title="Permanent link">&para;</a></h3>
+<h3 id="unix-socket">Unix Socket<a class="headerlink" href="#unix-socket" title="Permanent link">&para;</a></h3>
+<p><em>Comunicação bidirecional entre dois processos</em>  </p>
+<p>Vimos diversos tipos de IPC, muitos deles básicos a nível que teriamos que perder tempo solucionando os problemas que eles geram por serem muito básicos.  </p>
+<p>Quando eu falar de socket, estarei me referenciando a <a href="https://en.wikipedia.org/wiki/Unix_domain_socket">Unix socket</a> e não a <a href="https://en.wikipedia.org/wiki/Network_socket">Network socket</a>. Mas não se preocupe que ambos possuem uma API bem parecida então aprendendo um ajuda com o outro.  </p>
 <h2 id="high-level">High Level<a class="headerlink" href="#high-level" title="Permanent link">&para;</a></h2>
 <p>Por questão de preguiça, não vou escrever sobre outras maneiras como:</p>
 <ul>

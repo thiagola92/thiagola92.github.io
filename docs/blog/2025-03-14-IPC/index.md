@@ -924,12 +924,19 @@ int main(void) {
 
 Acontece que você não pode destruir enquanto alguém tiver usando... Dito isto, o sistema operacional irá chamar sozinho se seu processo encerrar. Então só é um problema se seu processo executar 24h sem parar e não estiver mais utilizando.  
 
-### Socket
+### Unix Socket
+
+_Comunicação bidirecional entre dois processos_  
+
+Vimos diversos tipos de IPC, muitos deles básicos a nível que teriamos que perder tempo solucionando os problemas que eles geram por serem muito básicos.  
+
+Quando eu falar de socket, estarei me referenciando a [Unix socket](https://en.wikipedia.org/wiki/Unix_domain_socket) e não a [Network socket](https://en.wikipedia.org/wiki/Network_socket). Mas não se preocupe que ambos possuem uma API bem parecida então aprendendo um ajuda com o outro.  
 
 ## High Level
 
 Por questão de preguiça, não vou escrever sobre outras maneiras como:
 
+- DBus
 - HTTP
 - RPC
 - WebSocket
