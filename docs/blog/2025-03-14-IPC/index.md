@@ -590,7 +590,7 @@ loop esperando alguém começar a escrever.
 - Processo 2
 	- Tenta criar o named pipe com devidas permissões
 	- Abre o named pipe para leitura
-	- Le do arquivo a mensagem
+	- Lê do arquivo a mensagem
 
 ```C
 #include <stdio.h>
@@ -773,7 +773,7 @@ Vamos aos códigos
 	- Escreve mensagem na fila
 - Processo 2
 	- Acessa a message queue
-	- Le mensagem da fila
+	- Lê mensagem da fila
 	- Destroi a fila
 
 ```C
@@ -868,6 +868,18 @@ int shared_memory_id = shmget(key, BUFFER_SIZE, 0666 | IPC_CREAT);
 
 Isso ocorre pois ambos foram criados para o [Unix System V](https://en.wikipedia.org/wiki/UNIX_System_V) então não é coincidência a lógica ser parecida.  
 
+Vamos aos códigos
+
+- Processo 1
+	- Criar memória compartilhada
+	- Escrever na memória compartilhada
+	- Informa que não está mais utilizando essa memória
+- Processo 2
+	- Pega o acesso a memória compartilhada
+	- Lê a memória compartilhada
+	- Informa que não está mais utilizando essa memória
+	- Libera o espaço da memória
+
 ```C
 #include <string.h>
 #include <sys/ipc.h>
@@ -928,9 +940,150 @@ Acontece que você não pode destruir enquanto alguém tiver usando... Dito isto
 
 _Comunicação bidirecional entre dois processos_  
 
-Vimos diversos tipos de IPC, muitos deles básicos a nível que teriamos que perder tempo solucionando os problemas que eles geram por serem muito básicos.  
+!!!note
+	[Unix socket](https://en.wikipedia.org/wiki/Unix_domain_socket) é diferente de [Network socket](https://en.wikipedia.org/wiki/Network_socket), um é utilizado localmente e outro para internet.  
+	
+	API deles é bem parecida então o conhecimento de um ajuda no outro.  
 
-Quando eu falar de socket, estarei me referenciando a [Unix socket](https://en.wikipedia.org/wiki/Unix_domain_socket) e não a [Network socket](https://en.wikipedia.org/wiki/Network_socket). Mas não se preocupe que ambos possuem uma API bem parecida então aprendendo um ajuda com o outro.  
+Unix socket é um dos tipos de inodes (arquivo, diretório, link, fifo/named pipe, socket, ...) então note que iremos criar um socket com `socket()` e depois iremos registrar um endereço para referenciar ele com `bind()`.  
+
+É importante entender que endereço/path (`/home/thiagola92/example`) é utilizado pelo kernel para levar a um inode (arquivo, diretório, socket, ...). Quando criamos o socket e recebemos um file descriptor, não temos como compartilhar com outros processos, mas se registrarmos esse file descriptor a um endereço, outros processos poderam achar.  
+
+!!!info
+	Quando fizermos esse link, poderemos ver no nosso file system um "arquivo" mas na verdade será um socket (depende de como o seu file system deseja representar sockets mas maioria usa o icone de arquivo).  
+
+Outro detalhe bem importante é que o primeiro socket do server é criado manualmente mas toda vez que alguém se conectar ao seu socket, esta outra pessoa começaram a conexão com um socket único enquanto o outro volta a prestar atenção por novas conexões.  
+
+Vamos aos códigos
+
+- Processo 1
+	- Cria um socket para usar como server
+	- Linkar um endereço ao socket
+	- Definir que aceitaremos no máximo 5 requisições
+	- Em loop esperando conexões
+		- Recebe a mensagem a conexão e devolve a mesma mensagem
+- Processo 2
+	- Cria um socket para usar como client
+	- Encontrar o socket do server graças ao endereço
+	- Recebe input do terminal e envia para o server
+
+```C
+#include <string.h>
+#include <stdlib.h>
+#include <stdio.h>
+#include <sys/socket.h>
+#include <sys/un.h>
+#include <unistd.h>
+
+const int BUFFER_SIZE = 256;
+
+struct sockaddr_un local = {
+	.sun_family = AF_UNIX,
+};
+
+struct sockaddr_un remote = {
+	.sun_family = AF_UNIX,
+};
+
+int main(void) {
+	char *buffer = (char *)malloc(BUFFER_SIZE);
+	int file_descriptor = socket(AF_UNIX, SOCK_STREAM, 0);
+	
+	strcpy(local.sun_path, "/home/thiagola92/Documents/sockets/example");
+	unlink(local.sun_path); // remove previous file descriptor if exists.
+	
+	unsigned int local_length = strlen(local.sun_path) + sizeof(local.sun_family);
+	
+	bind(file_descriptor, (struct sockaddr *)&local, local_length);
+	listen(file_descriptor, 5);
+
+	printf("Listening for connections\n");
+
+	// Forever.
+	for (;;) {
+		// accept() requires it to be called with the current size of remote.
+		unsigned int remote_length = sizeof(remote);
+		int file_descriptor2 = accept(file_descriptor, (struct sockaddr *)&remote, &remote_length);
+
+		printf("New connection\n");
+
+		int dead = 0;
+		int message_size = 0;
+
+		while(!dead) {
+			message_size = recv(file_descriptor2, &buffer, BUFFER_SIZE, 0);
+
+			if (message_size <= 0) {
+				dead = 1;
+			}
+
+			if (!dead) {
+				send(file_descriptor2, buffer, message_size, 0);
+			}
+		}
+
+		printf("Connection closed\n");
+		close(file_descriptor2);
+	}
+	
+	return 0;
+}
+```
+
+```C
+#include <string.h>
+#include <stdlib.h>
+#include <stdio.h>
+#include <sys/socket.h>
+#include <sys/un.h>
+#include <unistd.h>
+
+const int BUFFER_SIZE = 256;
+
+struct sockaddr_un remote = {
+	.sun_family = AF_UNIX,
+};
+
+int main(void) {
+	char *buffer = (char *)malloc(BUFFER_SIZE);
+	int file_descriptor = socket(AF_UNIX, SOCK_STREAM, 0);
+
+	memset(buffer, 0, BUFFER_SIZE);
+	printf("Trying to connect...\n");
+	strcpy(remote.sun_path, "/home/thiagola92/Documents/sockets/example");
+	
+	unsigned int remote_length = strlen(remote.sun_path) + sizeof(remote.sun_family);
+
+	connect(file_descriptor, (struct sockaddr *)&remote, remote_length);
+	printf("Connected\n");
+
+	for (;;) {
+		
+		printf("> ");
+		fgets(buffer, BUFFER_SIZE, stdin);
+		
+		if (feof(stdin)) {
+			break;
+		}
+		
+		int message_size = 0;
+		
+		message_size = send(file_descriptor, buffer, strlen(buffer) + 1, 0);
+
+		if (message_size > 0) {
+			buffer[BUFFER_SIZE - 1] = '\0';
+			printf("echo> %s", buffer);
+		} else {
+			printf("Server closed connection.\n");
+			break;
+		}
+	}
+
+	close(file_descriptor);
+	
+	return 0;
+}
+```
 
 ## High Level
 
@@ -955,3 +1108,8 @@ Por questão de preguiça, não vou escrever sobre outras maneiras como:
 - https://man7.org/linux/man-pages/man3/mkfifo.3.html
 - https://man7.org/linux/man-pages/man2/mknod.2.html
 - https://man7.org/linux/man-pages/man7/inode.7.html
+- https://0pointer.net/blog/the-new-sd-bus-api-of-systemd.html
+- https://man7.org/linux/man-pages/man3/sd-bus.3.html
+- https://man7.org/linux/man-pages/man2/socket.2.html
+- https://man7.org/linux/man-pages/man2/bind.2.html
+- https://man7.org/linux/man-pages/man2/accept.2.html
