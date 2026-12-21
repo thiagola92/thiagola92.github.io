@@ -110,7 +110,7 @@ Auditar uma empresa é algo que da trabalho e que pode raramente ocorrer em caso
 	Uma coisa muito importante é conseguir provar que aqueles dados foram utilizados para gerar aquele determinado modelo. Se importante de reproduzir uma resposta de um modelo de IA. Não importa se isso gera o trabalho de armazenar diversas variáveis ou valores random usados.  
 
 ## Workers Right
-Motoristas de Uber e entregadores de Ifood são considerados profissionais autônomos e por isto não ganham muitos direitos como os trabalhadores CLT.  
+Motoristas de Uber e entregadores de Ifood são considerados profissionais autônomos e por isto **não** ganham muitos direitos como os trabalhadores CLT.  
 
 ???question "Trabalhar 8 horas por dia para uma empresa deveria te dar direitos equivalentes ao de CLT?"
 	Sim? É um assunto complexo e é difícil de categorizar este tipo de trabalhador.  
@@ -118,7 +118,28 @@ Motoristas de Uber e entregadores de Ifood são considerados profissionais autô
 	Mas uma coisa que todo mundo deve ser é que esse modelo é usadoo por empresas para diminuir o custo com mão de obra. Parece uma tática justamente para evitar dar muitos direitos aos funcionários e evitar responsabilidade das ações dos funcionários.  
 
 ## Blind Trust
-- If your million idea can be made using other person AI, they will do theirselfs
+É muito normal criar produtos e vende-los em um marketplace, em vez de diretamente para um cliente. Isto quer dizer que o marketplace tem acesso a quantas pessoas visitaram, quantas vendas foram feitas, quanto tempo olharam o produto...  
+
+Este tipo de informação pode ser usada de diversas maneiras. Por exemplo, apresentar em primeiro da busca os mais vendidos.  
+
+???question "Marketplaces podem estudar seu produto para fim de apresentação?"
+	Sim, pois ajuda cliente a achar um produto de confiança e qualidade.  
+
+???question "Marketplaces podem estudar seu produto para fim de produzir produtos?"
+	Essa pergunta está muito relacionada ao que Amazon fez no passado. Saber os produtos mais vendidos para criar produtos próprios e botar na frente das buscas.  
+
+	Eu diria que não pois é muito perigoso permitir. Se você deseja lançar um produto próprio, eu prefiro que você lance separando em uma segunda empresa dedicada ao produto e o tratamento com o marketplace seja o mesmo que outros produtos.  
+
+Para bem ou mal, IA tem crescido e feito parte da produção de serviços e produtos.  
+
+???question "Plataformas de IA podem estudar o produto desenvolvido com a tecnologia delas?"
+	Na minha opnião não. Se tudo que você fizer utilizando IA, da permissão para eles copiarem, então você não tem motivo para produzir algo novo.  
+
+	Ainda por cima, eles sempre teram a vantagem de poderem gastar mais tokens que você pois é o seu dinheiro que vai estar pagando o token deles.  
+
+???question "Plataformas de IA podem produzir produtos iguais aos que elas ajudaram a produzir?"
+	Sim... Mas respeitando a privacidade dos usuários delas. Não pode ser usado os dados de usuário para isto e seria bom se fosse uma empresa separada novamente.  
+
 - remember blockchain + criptomoeda + nft, metaverse, self-driving cars, quantum computing, low-code, no-code, vibe coding, bet (apostas)
 
 ## Let Others Clean the Mess

@@ -1085,7 +1085,10 @@ int main(void) {
 }
 ```
 
+### Network Socket
+
 ## High Level
+Muitos destes utilizam um dos acima para funcionar.  
 
 Por questão de preguiça, não vou escrever sobre outras maneiras como:
 
