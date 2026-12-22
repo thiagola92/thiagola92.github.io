@@ -581,7 +581,9 @@ Enquanto não tiver ninguém lendo do pipe, o comando `write()` irá ficar em lo
 esperando alguém para ler.  
 
 Enquanto não tiver ninguém escrevendo no pipe, o comando `read()` irá ficar em
-loop esperando alguém começar a escrever.
+loop esperando alguém começar a escrever.  
+
+Vamos aos códigos:  
 
 - Processo 1
 	- Tenta criar o named pipe com devidas permissões
@@ -766,7 +768,7 @@ gerada apartir de duas informações:
 
 As chances de duas aplicações formarem a mesma chave é bem baixo.
 
-Vamos aos códigos
+Vamos aos códigos:  
 
 - Processo 1
 	- Cria a message queue
@@ -868,7 +870,7 @@ int shared_memory_id = shmget(key, BUFFER_SIZE, 0666 | IPC_CREAT);
 
 Isso ocorre pois ambos foram criados para o [Unix System V](https://en.wikipedia.org/wiki/UNIX_System_V) então não é coincidência a lógica ser parecida.  
 
-Vamos aos códigos
+Vamos aos códigos:  
 
 - Processo 1
 	- Criar memória compartilhada
@@ -954,7 +956,7 @@ Unix socket é um dos tipos de inodes (arquivo, diretório, link, fifo/named pip
 
 Outro detalhe bem importante é que o primeiro socket do server é criado manualmente mas toda vez que alguém se conectar ao seu socket, esta outra pessoa começaram a conexão com um socket único enquanto o outro volta a prestar atenção por novas conexões.  
 
-Vamos aos códigos
+Vamos aos códigos:  
 
 - Processo 1
 	- Cria um socket para usar como server
@@ -1090,12 +1092,141 @@ int main(void) {
 ## High Level
 Muitos destes utilizam um dos acima para funcionar.  
 
-Por questão de preguiça, não vou escrever sobre outras maneiras como:
+### D-Bus
 
-- DBus
-- HTTP
-- RPC
-- WebSocket
+!!!note
+	Para estes exemplos você vai precisar instalar os arquivos de desenvolvimento com systemd. Em meu Fedora foi:  
+	
+	```bash
+	sudo dnf install systemd-devel
+	```
+
+	E compilar com a biblioteca:  
+	
+	```bash
+	clang -o main_read main_read.c -lsystemd
+	```
+
+A função `sd_bus_open()` pode acabar conectando bus de sistema, então para termos certeza de estar utilizando bus de usuário vamos utilizar `sd_bus_open_user()` (existe `sd_bus_open_system()` caso queira só o de sistema).  
+
+Vamos aos códigos:  
+
+- Processo 1
+	- Prepara a virtual table que será utilizada
+	- Conecta ao bus
+	- Link a virtual table ao objeto de um bus
+	- Reserva o nome de serviço
+	- Loop
+		- Processa uma requisição
+		- Se não tiver requisições no momento, entra em espera
+- Processo 2
+	- Conecta ao bus
+	- Chama método do objeto de um serviço que está no bus
+	- Processa o retorno
+
+!!!warning
+	Lembresse que eu estou tirando a parte de verificar erro... Mas é bem importante você pegar o resultado das funções para saber se deu erro.  
+
+```C
+#include <systemd/sd-bus-protocol.h>
+#include <systemd/sd-bus-vtable.h>
+#include <systemd/sd-bus.h>
+
+const char* SERVICE_NAME = "com.thiagola92";
+const char* OBJECT_PATH = "/Manager";
+const char* INTERFACE_NAME = "Manager.Listener";
+
+int echo(sd_bus_message* message, void* userdata, sd_bus_error* error) {
+	char* string;
+	
+	sd_bus_message_read(message, "s", &string);
+	
+	return sd_bus_reply_method_return(message, "s", string);
+}
+
+static const sd_bus_vtable virtual_table[] = {
+	SD_BUS_VTABLE_START(0),
+	SD_BUS_METHOD("Echo", "s", "s", echo, SD_BUS_VTABLE_UNPRIVILEGED),
+	SD_BUS_VTABLE_END,
+};
+
+int main(void) {
+	sd_bus_slot* slot = NULL;
+	sd_bus* bus = NULL;
+	
+	sd_bus_open_user(&bus);
+	sd_bus_add_object_vtable(bus, &slot, OBJECT_PATH, INTERFACE_NAME, virtual_table, NULL);
+	sd_bus_request_name(bus, SERVICE_NAME, 0);
+
+	for (;;) {
+		int result = sd_bus_process(bus, NULL);
+
+		// No operation are pending, so we wait I/O event.
+		if (result == 0) {
+			sd_bus_wait(bus, -1);
+		}
+	}
+
+	sd_bus_slot_unref(slot);
+	sd_bus_unref(bus);
+
+	return 0;
+}
+```
+
+```C
+#include <stdlib.h>
+#include <string.h>
+#include <systemd/sd-bus.h>
+
+const char* SERVICE_NAME = "com.thiagola92";
+const char* OBJECT_PATH = "/Manager";
+const char* INTERFACE_NAME = "Manager.Listener";
+
+int main(void) {
+	sd_bus* bus = NULL;
+	int result = sd_bus_open_user(&bus);
+	sd_bus_error error = SD_BUS_ERROR_NULL;
+	sd_bus_message* message = NULL;
+	
+	sd_bus_call_method(
+		bus,
+		SERVICE_NAME,
+		OBJECT_PATH,
+		INTERFACE_NAME,
+		"Echo",
+		&error,
+		&message,
+		"s",
+		"Hello world"
+	);
+
+	const char* response;
+	
+	sd_bus_message_read(message, "s", &response);
+	printf("Response: %s\n", response);
+	
+	sd_bus_error_free(&error);
+	sd_bus_message_unref(message);
+	sd_bus_unref(bus);
+
+	return result < 0 ? EXIT_FAILURE : EXIT_SUCCESS;
+}
+```
+
+!!!note
+	A convenção é usar um nome de serviço quase igual ao nome do objeto:
+	
+	- "org.freedesktop.systemd1"
+	- "/org/freedesktop/systemd1"
+
+	Mas nada te obriga a fazer desta maneira, no nosso exemplo eu decidi dar o nome do objeto de cara.  
+
+### HTTP
+
+### RPC
+
+### WebSocket
 
 ## References
 
@@ -1116,3 +1247,5 @@ Por questão de preguiça, não vou escrever sobre outras maneiras como:
 - https://man7.org/linux/man-pages/man2/socket.2.html
 - https://man7.org/linux/man-pages/man2/bind.2.html
 - https://man7.org/linux/man-pages/man2/accept.2.html
+- https://man7.org/linux/man-pages/man3/sd_bus_open.3.html
+- https://man7.org/linux/man-pages/man3/sd_bus_open_user.3.html
