@@ -5401,9 +5401,30 @@ destruida quando o seu processo encerra.</p>
 <h2 id="high-level">High Level<a class="headerlink" href="#high-level" title="Permanent link">&para;</a></h2>
 <p>Muitos destes utilizam um dos acima para funcionar.  </p>
 <h3 id="d-bus">D-Bus<a class="headerlink" href="#d-bus" title="Permanent link">&para;</a></h3>
+<p><em>Servidor cria o ponto de ônibus e cliente pega o ônibus</em>  </p>
+<p>D-Bus é um serviço que fica operando 24hrs em seu computador, servidores se registram justamente para clientes conseguirem enviar mensagens para eles. O maior propósito é IPC entre processos locais, embora de para fazer pela internet, não se recomenda.  </p>
+<p>O design é muito focado em modelo orientado a objeto (OOM), então se você já entende um pouco deste modelo, não vai achar estranho os conceitos dentro dele:  </p>
+<ul>
+<li><strong>Service</strong>: Um serviço é um processo (servidor) responsável por receber mensagens de outros processos (clientes). Este seviço deve se indentificar no D-Bus utilizando <a href="https://en.wikipedia.org/wiki/Domain_name">domain name notation</a> e este mesmo nome será utilizado para clientes encontra-lo.  <ul>
+<li>Exemplo: <code>org.freedesktop.impl.portal.desktop.gnome</code>  </li>
+</ul>
+</li>
+<li><strong>Object Path</strong>: Um serviço pode disponibilizar diversos objetos com qual o cliente pode interagir. Este objeto deve se registrar utilizando <a href="https://en.wikipedia.org/wiki/Path_(computing)">path name notation</a> e este path é utilizado para outros processos interagirem com este tipo de objeto.  <ul>
+<li>Exemplo: <code>/org/gnome/globalshortcuts</code></li>
+</ul>
+</li>
+<li><strong>Interface</strong>: Este objeto possui uma interface (conjunto de métodos, propriedades e sinais), sabendo está interface o cliente pode escolher com o que interagir dele. Novamente <a href="https://en.wikipedia.org/wiki/Domain_name">domain name notation</a> é utilizado para especificar a interface. <ul>
+<li>Exemplo: <code>org.gnome.GlobalShortcutsRebind</code></li>
+</ul>
+</li>
+<li><strong>Property</strong>:  </li>
+<li><strong>Method</strong>:  </li>
+<li><strong>Signal</strong>:  </li>
+</ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Para estes exemplos você vai precisar instalar os arquivos de desenvolvimento com systemd. Em meu Fedora foi:  </p>
+<p>Para estes exemplos você vai precisar instalar os arquivos de desenvolvimento com systemd.<br />
+Em meu Fedora foi:  </p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>systemd-devel
 </span></code></pre></div>
 <p>E compilar com a biblioteca:  </p>
