@@ -1119,7 +1119,7 @@ O design é muito focado em modelo orientado a objeto (OOM), então se você já
 	- Exemplo: `org.freedesktop.impl.portal.desktop.gnome`  
 - **Object Path**: Um serviço pode disponibilizar diversos objetos com qual o cliente pode interagir. Este objeto deve se registrar utilizando [path name notation](https://en.wikipedia.org/wiki/Path_(computing)) e este path é utilizado para outros processos interagirem com este tipo de objeto.  
 	- Exemplo: `/org/gnome/globalshortcuts`
-- **Interface**: Este objeto possui uma interface (conjunto de métodos, propriedades e sinais), sabendo está interface o cliente pode escolher com o que interagir dele. Novamente [domain name notation](https://en.wikipedia.org/wiki/Domain_name) é utilizado para especificar a interface. 
+- **Interface**: Conjunto de métodos, propriedades e sinais que são anexados a um objeto. Sabendo está interface o cliente pode escolher com o que interagir dele. Novamente [domain name notation](https://en.wikipedia.org/wiki/Domain_name) é utilizado para especificar a interface. 
 	- Exemplo: `org.gnome.GlobalShortcutsRebind`
 - **Property**: Igual a linguagens orientada a objetos, um variável que o cliente pode pegar ou alterar.  
 - **Method**: Igual a linguagens orientada a objetos, uma função que o cliente pode chamar e receber o resultado.  
@@ -1130,6 +1130,55 @@ O design é muito focado em modelo orientado a objeto (OOM), então se você já
 	- `Method return: u`: Método retorna um unsigned 32-bit integer
 	- `Method parameter: as`: Parâmetro do método é um array de strings
 	- `Method parameter: (xx)`: Parâmetro do método é uma struct com dois 64-bit integer
+
+Um comando que ajuda muito a visualizar D-Bus é o `busctl`. Por exemplo, vamos ver alguns dos serviços rodando no meu computador:  
+
+```bash
+$ busctl
+NAME                            PID   PROCESS         USER    CONNECTION    UNIT                    SESSION   DESCRIPTION
+...
+org.freedesktop.NetworkManager  940   NetworkManager  root    :1.14         NetworkManager.service  -         -
+org.freedesktop.timesync1       -     -               -       (activatable) -                       -         -
+org.gnome.DisplayManager        1000  gdm             root    :1.22         gdm.service             -         -
+...
+```
+
+Vamos dizer que estamos interessado em saber os objetos do `org.gnome.DisplayManager`:  
+
+```bash
+$ busctl tree org.gnome.DisplayManager
+└─ /org
+  └─ /org/gnome
+    └─ /org/gnome/DisplayManager
+      ├─ /org/gnome/DisplayManager/Displays
+      │ └─ /org/gnome/DisplayManager/Displays/2
+      ├─ /org/gnome/DisplayManager/LocalDisplayFactory
+      ├─ /org/gnome/DisplayManager/Manager
+      └─ /org/gnome/DisplayManager/RemoteDisplayFactory
+```
+
+Vamos dar uma olhada no que o objeto `/org/gnome/DisplayManager/Displays` oferece:  
+
+```bash
+$ busctl introspect org.gnome.DisplayManager /org/gnome/DisplayManager/Displays
+NAME                                TYPE      SIGNATURE  RESULT/VALUE  FLAGS
+org.freedesktop.DBus.Introspectable interface -          -             -    
+.Introspect                         method    -          s             -    
+org.freedesktop.DBus.ObjectManager  interface -          -             -    
+.GetManagedObjects                  method    -          a{oa{sa{sv}}} -    
+.InterfacesAdded                    signal    oa{sa{sv}} -             -    
+.InterfacesRemoved                  signal    oas        -             -    
+org.freedesktop.DBus.Peer           interface -          -             -    
+.GetMachineId                       method    -          s             -    
+.Ping                               method    -          -             -    
+org.freedesktop.DBus.Properties     interface -          -             -    
+.Get                                method    ss         v             -    
+.GetAll                             method    s          a{sv}         -    
+.Set                                method    ssv        -             -    
+.PropertiesChanged                  signal    sa{sv}as   -             -    
+```
+
+Lembra quando eu falei que uma interface era um conjunto de métodos, propriedades e sinais que são anexados a um objeto? Você notou que eu **nunca** falei que um objeto só podia ter uma interface? Ter uma interface apenas quer dizer que seu objeto implementa tudo que aquela interface espera que o objeto tenha. Se você já programou em Rust, deve achar isto bem parecido com `traits`.  
 
 Vamos aos códigos:  
 
