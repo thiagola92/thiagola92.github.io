@@ -5402,6 +5402,16 @@ destruida quando o seu processo encerra.</p>
 <p>Muitos destes utilizam um dos acima para funcionar.  </p>
 <h3 id="d-bus">D-Bus<a class="headerlink" href="#d-bus" title="Permanent link">&para;</a></h3>
 <p><em>Servidor cria o ponto de ônibus e cliente pega o ônibus</em>  </p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Para estes exemplos você vai precisar instalar os arquivos de desenvolvimento com systemd.  </p>
+<p>Em meu Fedora foi:  </p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>systemd-devel
+</span></code></pre></div>
+<p>E compilar com a biblioteca:  </p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>clang<span class="w"> </span>-o<span class="w"> </span>main_read<span class="w"> </span>main_read.c<span class="w"> </span>-lsystemd
+</span></code></pre></div>
+</div>
 <p>D-Bus é um serviço que fica operando 24hrs em seu computador, servidores se registram justamente para clientes conseguirem enviar mensagens para eles. O maior propósito é IPC entre processos locais, embora de para fazer pela internet, não se recomenda.  </p>
 <p>O design é muito focado em modelo orientado a objeto (OOM), então se você já entende um pouco deste modelo, não vai achar estranho os conceitos dentro dele:  </p>
 <ul>
@@ -5417,21 +5427,18 @@ destruida quando o seu processo encerra.</p>
 <li>Exemplo: <code>org.gnome.GlobalShortcutsRebind</code></li>
 </ul>
 </li>
-<li><strong>Property</strong>:  </li>
-<li><strong>Method</strong>:  </li>
-<li><strong>Signal</strong>:  </li>
+<li><strong>Property</strong>: Igual a linguagens orientada a objetos, um variável que o cliente pode pegar ou alterar.  </li>
+<li><strong>Method</strong>: Igual a linguagens orientada a objetos, uma função que o cliente pode chamar e receber o resultado.  </li>
+<li><strong>Signal</strong>: Pense no <a href="https://en.wikipedia.org/wiki/Observer_pattern">observer pattern</a> (ou GDScript <a href="https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html"><code>signal</code></a>), quando algo ocorre o objeto pode mandar um sinal no D-Bus para avisar todos que estão interessados.  </li>
+<li><strong>Signature</strong>: É a maneira de descrever o tipo da property/method parameter/method return/... Confira todos os tipos na <a href="https://dbus.freedesktop.org/doc/dbus-specification.html#type-system">documentação</a>.  <ul>
+<li><code>Property: b</code>: propriedade é do tipo boolean</li>
+<li><code>Property: i</code>: propriedade é do tipo 32-bit integer</li>
+<li><code>Method return: u</code>: Método retorna um unsigned 32-bit integer</li>
+<li><code>Method parameter: as</code>: Parâmetro do método é um array de strings</li>
+<li><code>Method parameter: (xx)</code>: Parâmetro do método é uma struct com dois 64-bit integer</li>
 </ul>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Para estes exemplos você vai precisar instalar os arquivos de desenvolvimento com systemd.<br />
-Em meu Fedora foi:  </p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>systemd-devel
-</span></code></pre></div>
-<p>E compilar com a biblioteca:  </p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>clang<span class="w"> </span>-o<span class="w"> </span>main_read<span class="w"> </span>main_read.c<span class="w"> </span>-lsystemd
-</span></code></pre></div>
-</div>
-<p>A função <code>sd_bus_open()</code> pode acabar conectando bus de sistema, então para termos certeza de estar utilizando bus de usuário vamos utilizar <code>sd_bus_open_user()</code> (existe <code>sd_bus_open_system()</code> caso queira só o de sistema).  </p>
+</li>
+</ul>
 <p>Vamos aos códigos:  </p>
 <ul>
 <li>Processo 1<ul>
@@ -5502,6 +5509,10 @@ Em meu Fedora foi:  </p>
 </span><span id="__span-30-43"><a id="__codelineno-30-43" name="__codelineno-30-43" href="#__codelineno-30-43"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 </span><span id="__span-30-44"><a id="__codelineno-30-44" name="__codelineno-30-44" href="#__codelineno-30-44"></a><span class="p">}</span>
 </span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A função <code>sd_bus_open()</code> pode acabar conectando bus de sistema, então para termos certeza de estar utilizando bus de usuário vamos utilizar <code>sd_bus_open_user()</code> (existe <code>sd_bus_open_system()</code> caso queira só o de sistema).  </p>
+</div>
 <div class="language-C highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdlib.h&gt;</span>
 </span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string.h&gt;</span>
 </span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;systemd/sd-bus.h&gt;</span>
@@ -5540,15 +5551,6 @@ Em meu Fedora foi:  </p>
 </span><span id="__span-31-36"><a id="__codelineno-31-36" name="__codelineno-31-36" href="#__codelineno-31-36"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">EXIT_FAILURE</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">EXIT_SUCCESS</span><span class="p">;</span>
 </span><span id="__span-31-37"><a id="__codelineno-31-37" name="__codelineno-31-37" href="#__codelineno-31-37"></a><span class="p">}</span>
 </span></code></pre></div>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>A convenção é usar um nome de serviço quase igual ao nome do objeto:</p>
-<ul>
-<li>"org.freedesktop.systemd1"</li>
-<li>"/org/freedesktop/systemd1"</li>
-</ul>
-<p>Mas nada te obriga a fazer desta maneira, no nosso exemplo eu decidi dar o nome do objeto de cara.  </p>
-</div>
 <h3 id="http">HTTP<a class="headerlink" href="#http" title="Permanent link">&para;</a></h3>
 <h3 id="rpc">RPC<a class="headerlink" href="#rpc" title="Permanent link">&para;</a></h3>
 <h3 id="websocket">WebSocket<a class="headerlink" href="#websocket" title="Permanent link">&para;</a></h3>

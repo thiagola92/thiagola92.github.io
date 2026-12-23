@@ -1096,22 +1096,9 @@ Muitos destes utilizam um dos acima para funcionar.
 
 _Servidor cria o ponto de ônibus e cliente pega o ônibus_  
 
-D-Bus é um serviço que fica operando 24hrs em seu computador, servidores se registram justamente para clientes conseguirem enviar mensagens para eles. O maior propósito é IPC entre processos locais, embora de para fazer pela internet, não se recomenda.  
-
-O design é muito focado em modelo orientado a objeto (OOM), então se você já entende um pouco deste modelo, não vai achar estranho os conceitos dentro dele:  
-
-- **Service**: Um serviço é um processo (servidor) responsável por receber mensagens de outros processos (clientes). Este seviço deve se indentificar no D-Bus utilizando [domain name notation](https://en.wikipedia.org/wiki/Domain_name) e este mesmo nome será utilizado para clientes encontra-lo.  
-	- Exemplo: `org.freedesktop.impl.portal.desktop.gnome`  
-- **Object Path**: Um serviço pode disponibilizar diversos objetos com qual o cliente pode interagir. Este objeto deve se registrar utilizando [path name notation](https://en.wikipedia.org/wiki/Path_(computing)) e este path é utilizado para outros processos interagirem com este tipo de objeto.  
-	- Exemplo: `/org/gnome/globalshortcuts`
-- **Interface**: Este objeto possui uma interface (conjunto de métodos, propriedades e sinais), sabendo está interface o cliente pode escolher com o que interagir dele. Novamente [domain name notation](https://en.wikipedia.org/wiki/Domain_name) é utilizado para especificar a interface. 
-	- Exemplo: `org.gnome.GlobalShortcutsRebind`
-- **Property**:  
-- **Method**:  
-- **Signal**:  
-
 !!!note
 	Para estes exemplos você vai precisar instalar os arquivos de desenvolvimento com systemd.  
+	
 	Em meu Fedora foi:  
 	
 	```bash
@@ -1124,7 +1111,25 @@ O design é muito focado em modelo orientado a objeto (OOM), então se você já
 	clang -o main_read main_read.c -lsystemd
 	```
 
-A função `sd_bus_open()` pode acabar conectando bus de sistema, então para termos certeza de estar utilizando bus de usuário vamos utilizar `sd_bus_open_user()` (existe `sd_bus_open_system()` caso queira só o de sistema).  
+D-Bus é um serviço que fica operando 24hrs em seu computador, servidores se registram justamente para clientes conseguirem enviar mensagens para eles. O maior propósito é IPC entre processos locais, embora de para fazer pela internet, não se recomenda.  
+
+O design é muito focado em modelo orientado a objeto (OOM), então se você já entende um pouco deste modelo, não vai achar estranho os conceitos dentro dele:  
+
+- **Service**: Um serviço é um processo (servidor) responsável por receber mensagens de outros processos (clientes). Este seviço deve se indentificar no D-Bus utilizando [domain name notation](https://en.wikipedia.org/wiki/Domain_name) e este mesmo nome será utilizado para clientes encontra-lo.  
+	- Exemplo: `org.freedesktop.impl.portal.desktop.gnome`  
+- **Object Path**: Um serviço pode disponibilizar diversos objetos com qual o cliente pode interagir. Este objeto deve se registrar utilizando [path name notation](https://en.wikipedia.org/wiki/Path_(computing)) e este path é utilizado para outros processos interagirem com este tipo de objeto.  
+	- Exemplo: `/org/gnome/globalshortcuts`
+- **Interface**: Este objeto possui uma interface (conjunto de métodos, propriedades e sinais), sabendo está interface o cliente pode escolher com o que interagir dele. Novamente [domain name notation](https://en.wikipedia.org/wiki/Domain_name) é utilizado para especificar a interface. 
+	- Exemplo: `org.gnome.GlobalShortcutsRebind`
+- **Property**: Igual a linguagens orientada a objetos, um variável que o cliente pode pegar ou alterar.  
+- **Method**: Igual a linguagens orientada a objetos, uma função que o cliente pode chamar e receber o resultado.  
+- **Signal**: Pense no [observer pattern](https://en.wikipedia.org/wiki/Observer_pattern) (ou GDScript [`signal`](https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html)), quando algo ocorre o objeto pode mandar um sinal no D-Bus para avisar todos que estão interessados.  
+- **Signature**: É a maneira de descrever o tipo da property/method parameter/method return/... Confira todos os tipos na [documentação](https://dbus.freedesktop.org/doc/dbus-specification.html#type-system).  
+	- `Property: b`: propriedade é do tipo boolean
+	- `Property: i`: propriedade é do tipo 32-bit integer
+	- `Method return: u`: Método retorna um unsigned 32-bit integer
+	- `Method parameter: as`: Parâmetro do método é um array de strings
+	- `Method parameter: (xx)`: Parâmetro do método é uma struct com dois 64-bit integer
 
 Vamos aos códigos:  
 
@@ -1191,6 +1196,9 @@ int main(void) {
 }
 ```
 
+!!!note
+	A função `sd_bus_open()` pode acabar conectando bus de sistema, então para termos certeza de estar utilizando bus de usuário vamos utilizar `sd_bus_open_user()` (existe `sd_bus_open_system()` caso queira só o de sistema).  
+
 ```C
 #include <stdlib.h>
 #include <string.h>
@@ -1230,14 +1238,6 @@ int main(void) {
 	return result < 0 ? EXIT_FAILURE : EXIT_SUCCESS;
 }
 ```
-
-!!!note
-	A convenção é usar um nome de serviço quase igual ao nome do objeto:
-	
-	- "org.freedesktop.systemd1"
-	- "/org/freedesktop/systemd1"
-
-	Mas nada te obriga a fazer desta maneira, no nosso exemplo eu decidi dar o nome do objeto de cara.  
 
 ### HTTP
 
