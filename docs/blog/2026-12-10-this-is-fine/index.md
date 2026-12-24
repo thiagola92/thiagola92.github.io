@@ -112,7 +112,7 @@ Auditar uma empresa é algo que da trabalho e que pode raramente ocorrer em caso
 ## Workers Right
 Motoristas de Uber e entregadores de Ifood são considerados profissionais autônomos e por isto **não** ganham muitos direitos como os trabalhadores CLT.  
 
-???question "Trabalhar 8 horas por dia para uma empresa deveria te dar direitos equivalentes ao de CLT?"
+???question "Trabalhar 8 horas por dia como profissional autônomo deveria te dar direitos próximos ao de CLT?"
 	Sim? É um assunto complexo e é difícil de categorizar este tipo de trabalhador.  
 
 	Mas uma coisa que todo mundo deve ser é que esse modelo é usadoo por empresas para diminuir o custo com mão de obra. Parece uma tática justamente para evitar dar muitos direitos aos funcionários e evitar responsabilidade das ações dos funcionários.  
@@ -140,7 +140,17 @@ Para bem ou mal, IA tem crescido e feito parte da produção de serviços e prod
 ???question "Plataformas de IA podem produzir produtos iguais aos que elas ajudaram a produzir?"
 	Sim... Mas respeitando a privacidade dos usuários delas. Não pode ser usado os dados de usuário para isto e seria bom se fosse uma empresa separada novamente.  
 
-- remember blockchain + criptomoeda + nft, metaverse, self-driving cars, quantum computing, low-code, no-code, vibe coding, bet (apostas)
+Com a globalização (graças a internet), ideais tem se espalhado em uma velocidade inacreditável. Em um ou dois anos podemos ver ideias crescerem e descerem (também chamado de hype).  
+
+???question "Que ideias/tecnologias você consegue pensar que subiram e desceram?"
+	- Blockchain
+	- Criptomoeda
+	- NFT
+	- Metaverso
+	- Self-driving cars
+	- Low-code
+	- No-code
+	- Bets
 
 ## Let Others Clean the Mess
 - advantages of being first to do... destroy your trees and tell others not to (push environment care to others)
